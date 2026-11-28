@@ -187,15 +187,6 @@ whichever position is higher."
       (completing-read "Backup version: " backup-files nil t)
     (user-error "No backup files available for file %s" (buffer-file-name))))
 
-(defun kam-current-elisp-sexp ()
-  "Return the current Elisp expression based on the position of point."
-  (cond
-   ((looking-at "(") (sexp-at-point))
-   ((looking-back ")" 1) (elisp--preceding-sexp))
-   (t (save-excursion
-        (search-backward "(")
-        (sexp-at-point)))))
-
 (define-minor-mode pager-mode
   "Minor mode for paging documents."
   :global nil

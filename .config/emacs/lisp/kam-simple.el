@@ -374,18 +374,6 @@ Intelligently means: region, subtree, or defun, whichever applies first."
         (t (narrow-to-defun))))
 
 ;;;###autoload
-(defun kam-eval-current-sexp ()
-  "Evaluate the current sexp at point.
-Additionally, if the region is active, evaluate the region. Unlike
-`eval-last-sexp', the point doesn't need to be at the end of the
-expression, but can be at the beginning (on the parenthesis) or
-somewhere inside."
-  (interactive)
-  (if (region-active-p)
-      (eval-region (region-beginning) (region-end))
-    (eval-expression (kam-current-elisp-sexp))))
-
-;;;###autoload
 (defun kam-insert-quote (&optional arg)
   "Enclose following ARG sexps in quotes."
   (interactive "P")

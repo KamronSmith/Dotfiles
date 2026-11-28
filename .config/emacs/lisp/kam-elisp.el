@@ -47,6 +47,27 @@
   (interactive)
   (insert ";;;###autoload"))
 
+(defun kam-current-elisp-sexp ()
+  "Return the current Elisp expression based on the position of point."
+  (cond
+   ((looking-at "(") (sexp-at-point))
+   ((looking-back ")" 1) (elisp--preceding-sexp))
+   (t (save-excursion
+        (search-backward "(")
+        (sexp-at-point)))))
+
+;;;###autoload
+(defun kam-eval-current-sexp ()
+  "Evaluate the current sexp at point.
+Additionally, if the region is active, evaluate the region. Unlike
+`eval-last-sexp', the point doesn't need to be at the end of the
+expression, but can be at the beginning (on the parenthesis) or
+somewhere inside."
+  (interactive)
+  (if (region-active-p)
+      (eval-region (region-beginning) (region-end))
+    (eval-expression (kam-current-elisp-sexp))))
+
 ;;;###autoload
 (defun kam-elisp-eval-and-print-last-sexp ()
   "Evaluate and print expression before point like `eval-print-last-sexp'.
