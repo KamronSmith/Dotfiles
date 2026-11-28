@@ -2495,7 +2495,8 @@ surrounded by actual boundaries."
   (eshell-input-filter #'kam-eshell-input-filter))
 
 (use-package standard-themes
-  :after (kam-theme)
+  :demand t
+  ;; :after (kam-theme)
   :ensure t
   :hook (standard-themes-after-load-theme . kam-theme-update-custom-faces)
   :init
