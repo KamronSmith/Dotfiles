@@ -3102,6 +3102,7 @@ surrounded by actual boundaries."
          (ediff-quit . kam-ediff-cleanup)))
 
 (use-package eldoc
+  :after (consult)
   :ensure nil
   :custom
   (eldoc-documentation-strategy 'eldoc-documentation-compose-eagerly)
@@ -3138,6 +3139,7 @@ surrounded by actual boundaries."
   (treesit-auto-install-grammar t))
 
 (use-package direnv
+  :after (consult)
   :ensure t
   :custom
   (direnv-always-show-summary nil)
