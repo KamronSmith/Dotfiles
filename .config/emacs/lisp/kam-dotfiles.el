@@ -5,6 +5,8 @@
 ;;; Commentary:
 
 ;;; Code:
+(require 'kam-common)
+
 (defgroup kam-dotfiles nil
   "Extensions for Emacs to manage my dotfiles."
   :group 'kam-os)
