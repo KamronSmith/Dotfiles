@@ -1705,94 +1705,45 @@ surrounded by actual boundaries."
   (avy-style 'at-full)
   (avy-timeout-seconds 1.0)
   :config
-  (defun kam-avy-action-embark (pt)
-    (unwind-protect
-        (save-excursion
-          (goto-char pt)
-          (embark-act))
-      (select-window
-       (cdr (ring-ref avy-ring 0))))
-    t)
+  (defmacro kam-avy-command (command)
+    "Go to Avy selected char and run COMMAND interactively."
+    (let ((command-str (copy-sequence (symbol-name command))))
+      `(defun ,(intern (format "kam-avy-%s" (string-remove-prefix "kam-" command-str))) (pt)
+         ,(format "Perform `%s' at Avy-selected PT." command)
+         (unwind-protect
+             (save-excursion
+               (goto-char pt)
+               (call-interactively #',command))
+           (select-window
+            (cdr (ring-ref avy-ring 0)))))))
 
-  (defun kam-avy-action-xref-definition (pt)
-    (unwind-protect
-        (save-excursion
-          (goto-char pt)
-          (xref-find-definitions (thing-at-point 'symbol t)))
-      (select-window
-       (cdr (ring-ref avy-ring 0))))
-    t)
+  (kam-avy-command embark-act)
+  (kam-avy-command embark-dwim)
+  (kam-avy-command xref-find-definitions)
+  (kam-avy-command kam-kill-dwim)
+  (kam-avy-command kam-kill-ring-save-dwim)
+  (kam-avy-command kam-org-refile-to-current-file)
+  (kam-avy-command kam-kill-inner-sexp)
+  (kam-avy-command org-store-link)
+  (kam-avy-command kam-consult-ripgrep-symbol-at-point)
 
-  (defun kam-avy-action-consult-line-at-point (pt)
-    (goto-char pt)
-    (kam-consult-line-symbol-at-point))
+  (defun kam-avy-mark-to-char (pt)
+    (push-mark pt t t))
 
-  (defun kam-avy-action-kam-kill-dwim (pt)
-    (unwind-protect
-        (save-excursion
-          (goto-char pt)
-          (kam-kill-dwim))
-      (select-window
-       (cdr
-        (ring-ref avy-ring 0))))
-    t)
-
-  (defun kam-avy-action-kam-kill-ring-save-dwim (pt)
-    (unwind-protect
-        (save-excursion
-          (goto-char pt)
-          (kam-kill-ring-save-dwim))
-      (select-window
-       (cdr
-        (ring-ref avy-ring 0))))
-    t)
-
-  (defun kam-avy-action-mark-to-char (pt)
-    (activate-mark)
-    (goto-char pt))
-
-  (defun kam-avy-action-org-store-link (pt)
-    (unwind-protect
-        (save-excursion
-          (goto-char pt)
-          (org-store-link nil t))
-      (select-window
-       (cdr
-        (ring-ref avy-ring 0))))
-    t)
-
-  (defun kam-avy-action-org-refile (pt)
-    (unwind-protect
-        (save-excursion
-          (goto-char pt)
-          (kam-org-refile-to-current-file))
-      (select-window
-       (cdr
-        (ring-ref avy-ring 0))))
-    t)
-
-  (defun kam-avy-action-kill-inner-sexp (pt)
-    (unwind-protect
-        (progn
-          (goto-char pt)
-          (kam-kill-inner-sexp))
-      (select-window
-       (cdr
-        (ring-ref avy-ring 0))))
-    t)
-
-  (setf (alist-get ?. avy-dispatch-alist) 'kam-avy-action-embark)
-  (setf (alist-get ?w avy-dispatch-alist) 'kam-avy-action-kam-kill-dwim)
-  (setf (alist-get ?h avy-dispatch-alist) 'kam-avy-action-kam-kill-ring-save-dwim)
-  (setf (alist-get ?o avy-dispatch-alist) 'kam-avy-action-org-refile)
-  (setf (alist-get ?\  avy-dispatch-alist) 'kam-avy-action-mark-to-char)
-  (setf (alist-get ?l avy-dispatch-alist) 'kam-avy-action-org-store-link)
-  (setf (alist-get ?p avy-dispatch-alist) 'kam-avy-action-consult-line-at-point)
-  (setf (alist-get ?q avy-dispatch-alist) 'kam-avy-action-kill-inner-sexp))
+  (setf (alist-get ?. avy-dispatch-alist) 'kam-avy-embark-act)
+  (setf (alist-get ?\; avy-dispatch-alist) 'kam-avy-embark-dwim)
+  (setf (alist-get ?v avy-dispatch-alist) 'kam-avy-xref-find-definitions)
+  (setf (alist-get ?w avy-dispatch-alist) 'kam-avy-kill-dwim)
+  (setf (alist-get ?h avy-dispatch-alist) 'kam-avy-kill-ring-save-dwim)
+  (setf (alist-get ?o avy-dispatch-alist) 'kam-avy-org-refile-to-current-file)
+  (setf (alist-get ?\  avy-dispatch-alist) 'kam-avy-mark-to-char)
+  (setf (alist-get ?l avy-dispatch-alist) 'kam-avy-org-store-link)
+  (setf (alist-get ?p avy-dispatch-alist) 'kam-avy-consult-ripgrep-symbol-at-point)
+  (setf (alist-get ?q avy-dispatch-alist) 'kam-avy-kill-inner-sexp))
 
 (use-package ace-window
   :ensure t
-  :commands (kam-ace-window ace-window)
+  :commands (ace-window)
   :config
   (setq aw-dispatch-always t)
   (setq aw-keys '(?d ?n ?r ?e ?t ?a))
