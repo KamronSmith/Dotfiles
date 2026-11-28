@@ -1303,7 +1303,6 @@ surrounded by actual boundaries."
   ([remap yank-pop] . consult-yank-pop)
   ([remap bookmark-jump] . consult-bookmark)
   ([remap switch-to-buffer] . consult-buffer)
-  ([remap imenu] . kam-consult-project-imenu)
   ([remap load-theme] . consult-theme)
   ("C-M-x" . consult-mode-command)
   ("C-x C-b" . consult-buffer)
@@ -2532,6 +2531,9 @@ surrounded by actual boundaries."
 
 (use-package kam-theme
   :after (standard-themes spacious-padding)
+  :hook ((hl-line-mode . kam-hl-line-custom-faces-setup)
+         (olivetti-mode . kam-olivetti-custom-faces-setup)
+         (org-mode . kam-org-custom-faces-setup))
   :ensure nil
   :commands
   (kam-standard-themes-reload-theme
@@ -2555,7 +2557,6 @@ surrounded by actual boundaries."
 
 (use-package olivetti
   :ensure t
-  :hook (olivetti-mode . kam-olivetti-custom-faces-setup)
   :custom
   (olivetti-style 'fancy)
   (olivetti-margin-width 5)
@@ -2604,7 +2605,6 @@ surrounded by actual boundaries."
 
 (use-package hl-line
   :ensure nil
-  :hook (hl-line-mode . kam-hl-line-custom-faces-setup)
   :custom
   (hl-line-sticky-flag nil)
   (global-hl-line-sticky-flag 'window))
