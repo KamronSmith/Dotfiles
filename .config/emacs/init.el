@@ -1301,6 +1301,7 @@ surrounded by actual boundaries."
   :ensure nil)
 
 (use-package consult
+  :demand t
   :ensure t
   :bind
   ([remap Info-search] . consult-info)
@@ -1370,7 +1371,6 @@ surrounded by actual boundaries."
                "-eshell\\*$"))
 
 (use-package kam-consult
-  :demand t
   :after (consult)
   :ensure nil
   :bind
@@ -3804,7 +3804,7 @@ With optional ARG, open browser in EWW."
    chatgpt))
 
 (use-package denote
-  :after (kam-os savehist)
+  :demand t
   :ensure t
   :hook ((dired-mode . denote-dired-mode)
          (after-init . denote-rename-buffer-mode))
@@ -3826,9 +3826,11 @@ With optional ARG, open browser in EWW."
   (denote-rename-confirmations nil)
   (denote-date-prompt-use-org-read-date t)
   :config
-  (add-to-list 'savehist-additional-variables 'denote-known-keywords))
+  (with-eval-after-load 'savehist
+    (add-to-list 'savehist-additional-variables 'denote-known-keywords)))
 
 (use-package denote-sequence
+  :after (denote)
   :ensure t
   :bind
   ("C-c n s s" . denote-sequence)
@@ -3839,15 +3841,14 @@ With optional ARG, open browser in EWW."
   ("C-c n s c" . denote-sequence-convert))
 
 (use-package kam-denote
-  :demand t
   :after (denote denote-sequence)
   :ensure nil
   :commands
   (kam-denote-sequence-dired-with-clone)
   :hook ((denote-after-rename-file . kam-denote-add-known-keyword)
          (denote-after-new-note . kam-denote-add-known-keyword))
-  :config
-  (setopt denote-known-keywords (kam-denote-keywords)))
+  :custom
+  (denote-known-keywords (kam-denote-keywords)))
 
 (use-package consult-denote
   :after (consult denote)
