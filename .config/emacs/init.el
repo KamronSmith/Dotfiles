@@ -647,7 +647,7 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
         ("C-w" . dired-do-delete)
         ("M-w" . dired-copy-filename-as-kill))
   :custom
-  (dired-listing-switches "-AGFhlv --group-directories-first --time-style=long-iso")
+  (dired-listing-switches "-AGFhlt --group-directories-first --time-style=long-iso")
   (dired-clean-confirm-killing-deleted-buffers nil)
   (dired-confirm-shell-command nil)
   (dired-no-confirm t)
