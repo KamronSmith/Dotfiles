@@ -101,8 +101,6 @@ Enable that mode to its keybindings take over those of the major mode.")
   ("C-q" . quoted-insert)
   ("C-z" . repeat)
   ("C-SPC" . set-mark-command)
-  ("C-<left>" . kam-prev-buffer)
-  ("C-<right>" . kam-next-buffer)
   ("C-_" . nil)
   ("C-:" . pp-eval-expression)
   ("C-|" . nil)
@@ -125,9 +123,6 @@ Enable that mode to its keybindings take over those of the major mode.")
   ("M-SPC" . mark-word)
   ("C-h c" . describe-char)
   ("C-x 3" . nil)
-  ("C-x <left>" . kam-prev-buffer)
-  ("C-x <right>" . kam-next-buffer)
-  ("C-x C-c" . kam-os-restart-emacs)
   ("C-x <kam-m>" . count-words)
   ("C-x C-n" . nil)
   ("C-x C-u" . nil)
@@ -341,7 +336,9 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
   ("C-M-y" . kam-yank-undo)
   ("C-M-z" . kam-delete-pair-dwim)
   (:map ctl-x-x-map
-        ("g" . kam-revert-buffer)))
+        ("g" . kam-revert-buffer))
+  (:map emacs-lisp-mode-map
+        ("C-j" . kam-join-line-dwim)))
 
 (use-package minibuffer
   :ensure nil
@@ -473,24 +470,12 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
   (add-to-list 'ibuffer-formats "Recency"))
 
 (use-package window
+  :demand t
   :ensure nil
   :bind
   ("C-l" . recenter-top-bottom)
-  ("C-x 0" . kam-delete-window-dwim)
-  ("C-x C-0" . kam-delete-window-dwim)
-  ("C-x 1" . kam-toggle-delete-other-windows)
-  ("C-x C-1" . kam-toggle-delete-other-windows)
-  ("C-x 3" . kam-split-window-right)
-  ("C-x C-3" . kam-split-window-right)
   ("C-<next>" . scroll-other-window)
   ("C-<prior>" . scroll-other-window-down)
-  ([remap quit-window] . kam-quit-window)
-  (:repeat-map kam-repeat-map
-               ("<left>" . kam-prev-buffer)
-               ("<right>" . kam-next-buffer))
-  :bind
-  (:map window-prefix-map
-        ("u" . winner-undo))
   :custom
   ;; (window-sides-slots '(0 0 1 1))
   (split-window-preferred-direction 'horizontal)
@@ -532,12 +517,39 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
       (side . bottom)
       (window . root)
       (window-height . 0.35)
-      (window-parameters . ((mode-line-format . none))))))
-  :config
-  (require 'kam-window)
-  (winner-mode 1)
+      (window-parameters . ((mode-line-format . none)))))))
 
+(use-package kam-window
+  :after (window)
+  :ensure nil
+  :bind
+  ("C-x 0" . kam-delete-window-dwim)
+  ("C-x C-0" . kam-delete-window-dwim)
+  ("C-x 1" . kam-toggle-delete-other-windows)
+  ("C-x C-1" . kam-toggle-delete-other-windows)
+  ("C-x 3" . kam-split-window-right)
+  ("C-x C-3" . kam-split-window-right)
+  ("C-<left>" . kam-previous-buffer)
+  ([remap quit-window] . kam-quit-window)
+  (:map dired-mode-map
+        ([kam-i] . kam-split-window-right))
+  (:map kam-override-mode-map
+        ("M-o" . kam-ace-window))
+  (:map pixel-scroll-precision-mode-map
+        ("<prior>" . kam-scroll-up)
+        ("<next>" . kam-scroll-down))
+  (:repeat-map kam-window-repeat-map
+               ("<left>" . kam-previous-buffer))
+  :config
   (advice-add 'switch-to-buffer :around 'kam-display-command-same-window))
+
+(use-package winner
+  :ensure nil
+  :bind
+  (:map window-prefix-map
+        ("u" . winner-undo))
+  :config
+  (winner-mode 1))
 
 (use-package switcher
   :demand t
@@ -545,6 +557,8 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
   :bind
   (:map switcher-mode-map
         ("C-<right>" . switcher-next-buffer))
+  (:repeat-map switcher-repeat-map
+               ("<right>" . switcher-next-buffer))
   :config
   (switcher-mode 1))
 
@@ -559,7 +573,9 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
 
 (use-package kam-os
   :demand t
-  :ensure nil)
+  :ensure nil
+  :bind
+  ("C-x C-c" . kam-os-restart-emacs))
 
 (use-package kam-dotfiles
   :after (kam-os)
@@ -609,13 +625,6 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
   (add-to-list 'ccm-ignored-commands
                'kam-keyboard-escape-quit-dwim))
 
-(use-package pixel-scroll
-  :ensure nil
-  :bind
-  (:map pixel-scroll-precision-mode-map
-        ("<prior>" . kam-scroll-up)
-        ("<next>" . kam-scroll-down)))
-
 (use-package ultra-scroll
   :ensure t
   :hook (after-init . ultra-scroll-mode))
@@ -633,8 +642,7 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
         ("R" . dired-do-rename)
         ("\\" . dired-create-empty-file)
         ("C-w" . dired-do-delete)
-        ("M-w" . dired-copy-filename-as-kill)
-        ([kam-i] . kam-split-window-right))
+        ("M-w" . dired-copy-filename-as-kill))
   :custom
   (dired-listing-switches "-AGFhlv --group-directories-first --time-style=long-iso")
   (dired-clean-confirm-killing-deleted-buffers nil)
@@ -1244,7 +1252,6 @@ surrounded by actual boundaries."
   :bind
   (:map vertico-map
         ("<kam-i>" . vertico-insert)
-        ("<escape>" . kam-keyboard-escape-quit-dwim)
         ("<next>" . vertico-scroll-up)
         ("<prior>" . vertico-scroll-down)
         ("M-<return>" . vertico-exit-input)
@@ -1256,7 +1263,8 @@ surrounded by actual boundaries."
         ("<up>" . nil)
         ("<down>" . nil)
         ("C-<return>" . minibuffer-force-complete-and-exit)
-        ("C-g" . kam-keyboard-escape-quit-dwim))
+        ;; ("C-g" . kam-keyboard-escape-quit-dwim)
+        )
   (:repeat-map kam-repeat-map
                ("C-n" . vertico-next-group)
                ("C-p" . vertio-previous-group))
@@ -1801,10 +1809,7 @@ surrounded by actual boundaries."
           (?1 delete-other-windows "Delete Other Windows")
           (?0 kam-aw-delete-window-dwim "Delete Window")
           (?q kam-aw-delete-window-dwim "Delete Window")
-          (?? aw-show-dispatch-help)))
-  :bind
-  (:map kam-override-mode-map
-        ("M-o" . kam-ace-window)))
+          (?? aw-show-dispatch-help))))
 
 (use-package goto-chg
   :ensure t
@@ -2901,9 +2906,11 @@ surrounded by actual boundaries."
          (emacs-lisp-mode . kam-elisp-mode-setup))
   :bind
   (:map lisp-interaction-mode-map
-        ("C-j" . kam-join-line-dwim))
+        ("C-c C-b" . nil)
+        ("C-c C-f" . nil))
   (:map emacs-lisp-mode-map
-        ("C-M-q" . kam-kill-inner-sexp))
+        ("C-c C-b" . nil)
+        ("C-c C-f" . nil))
   :custom
   (elisp-fontify-semantically nil)
   :config
