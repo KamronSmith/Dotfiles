@@ -146,7 +146,6 @@ Enable that mode to its keybindings take over those of the major mode.")
   ("C-M-p" . backward-list)
   ("C-M-t" . transpose-sexps)
   ("C-M-u" . backward-up-list)
-  ("C-c w" . kam-writing-mode)
   ("<kam-i>" . indent-for-tab-command)
   (:map search-map
         ("M-o" . occur))
@@ -3919,6 +3918,5 @@ With optional ARG, open browser in EWW."
   :config
   (async-bytecomp-package-mode))
 
-(require 'kam-writing)
 (require 'kam-tasks)
 ;;; init.el ends here
