@@ -5,6 +5,8 @@
 ;;; Commentary:
 
 ;;; Code:
+(require 'kam-common)
+
 (defvar kam-emacs-cache-directory
   (concat user-emacs-directory "cache/")
   "Directory containing temporary files for Emacs.")
@@ -154,7 +156,7 @@ Enable that mode to its keybindings take over those of the major mode.")
         ("M-c" . goto-char)
         ("M-n" . next-error)
         ("M-p" . previous-error))
-  (:repeat-map kam-repeat-map
+  (:repeat-map kam-next-error-repeat-map
                ("M-n" . next-error-no-select)
                ("M-p" . previous-error-no-select))
   :custom
@@ -267,7 +269,7 @@ Enable that mode to its keybindings take over those of the major mode.")
   (setenv "GPG_AGENT_INFO" nil)
 
   (defun kam-font-setup ()
-    "Setup for the font faces."
+    "Setup function for the font faces."
     (if (daemonp)
         (add-hook 'after-make-frame-functions
                   (lambda (frame)
@@ -598,8 +600,8 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
   (:map ccm-map
         ("C-v" . nil)
         ("M-v" . nil)
-        ("<prior>" . nil)
-        ("<next>" . nil))
+        ("<prior>" . ccm-scroll-down)
+        ("<next>" . ccm-scroll-up))
   :custom
   (ccm-recenter-at-end-of-file t)
   :config
@@ -627,6 +629,9 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
 
 (use-package ultra-scroll
   :ensure t
+  :custom
+  (scroll-conservatively 3)
+  (scroll-margin 0)
   :hook (after-init . ultra-scroll-mode))
 
 (use-package dired
@@ -732,7 +737,7 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
         )
   :config
   (defun kam-dired-subtree-up-toggle ()
-    "Goes to the parent subtree and toggles the visibility of it."
+    "Toggle the visibility of the parent subtree."
     (interactive)
     (dired-subtree-up)
     (dired-subtree-toggle)))
@@ -863,7 +868,7 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
   (with-eval-after-load 'savehist
     (add-to-list 'savehist-additional-variables 'kmacro-ring))
 
-  (defalias 'kmacro-insert-macro 'insert-keyboard-macro)
+  (defalias 'kmacro-insert-macro 'insert-kbd-macro)
 
   (add-to-list 'display-buffer-alist
                '("\\*Edit Macro\\*"    ;; Edit keyboard macro interface
@@ -909,6 +914,7 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
         ("<prior>" . scroll-up-line))
   (:map help-map
         ("p" . describe-package)
+        ("d" . describe-face)
         ("y" . describe-keymap)
         ("C-k" . find-function-on-key))
   :custom
@@ -934,41 +940,23 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
   (keymap-set help-map "a" kam-help-apropos-map)
 
   (add-to-list 'display-buffer-alist
-               '((major-mode . help-mode)
-                 (display-buffer-reuse-mode-window
+               '((or (major-mode . help-mode)
+                     (major-mode . Info-mode))
+                 (display-buffer-reuse-window
                   display-buffer-pop-up-window
                   display-buffer-use-least-recent-window)
                  (mode help-mode)))
 
-  ;; (add-to-list 'display-buffer-alist
-  ;;              '("\\*Error\\*"
-  ;;                (display-buffer-reuse-window display-buffer-in-side-window)
-  ;;                (side . bottom)
-  ;;                (window-width . 0.35)
-  ;;                (mode help-mode)
-  ;;                (window-parameters . ((mode-line-format . none)
-  ;;                                      (no-delete-other-windows . t)))))
-
   (with-eval-after-load 'consult
-    ;; (add-to-list 'consult-buffer-filter
-    ;;              "^\\*Help\\*" t)
     (add-to-list 'consult-buffer-filter
-                 "^\\*Error\\*" t)
-    ;; (add-to-list 'consult-buffer-filter
-    ;;              "\\*Messages\\*" t)
-    )
+                 "^\\*Error\\*" t))
 
   (add-to-list 'switch-to-prev-buffer-skip-regexp
                "\\*Shell Command\\*" t)
-  ;; (add-to-list 'switch-to-prev-buffer-skip-regexp
-  ;;              "\\*Messages\\*" t)
-  ;; (add-to-list 'switch-to-prev-buffer-skip-regexp
-  ;;              "\\*Help\\*" t)
   (add-to-list 'switch-to-prev-buffer-skip-regexp
                "\\*Error\\*" t))
 
 (use-package apropos
-  :after (consult)
   :ensure nil
   :hook (apropos-mode . lin-mode)
   :bind
@@ -984,10 +972,7 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
                  (display-buffer-reuse-mode-window
                   display-buffer-pop-up-window
                   display-buffer-use-least-recent-window)
-                 (mode apropos-mode)))
-  ;; (add-to-list 'consult-buffer-filter
-  ;;              "\\*Apropos\\*")
-  )
+                 (mode apropos-mode))))
 
 (use-package info
   :ensure nil
@@ -1010,19 +995,12 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
         ("<next>" . scroll-down-line)
         ("<prior>" . scroll-up-line))
   :config
-  (add-to-list 'display-buffer-alist
-               '("\\*Info\\*"
-                 (display-buffer-reuse-mode-window
-                  display-buffer-pop-up-window
-                  display-buffer-use-least-recent-window)
-                 (mode Info-mode)))
-
-  ;; (add-to-list 'switch-to-prev-buffer-skip-regexp
-  ;;              "^\\*Info\\*" t)
-
-  ;; (with-eval-after-load 'consult
-  ;;  (add-to-list 'consult-buffer-filter
-  ;;               "^\\*Info\\*" t)
+  ;; (add-to-list 'display-buffer-alist
+  ;;              '("\\*Info\\*"
+  ;;                (display-buffer-reuse-mode-window
+  ;;                 display-buffer-pop-up-window
+  ;;                 display-buffer-use-least-recent-window)
+  ;;                (mode Info-mode)))
   )
 
 (use-package man
@@ -1041,12 +1019,7 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
                  (mode . Man-mode)))
 
   (add-to-list 'switch-to-prev-buffer-skip-regexp
-               "^\\*Man " t)
-
-  ;; (with-eval-after-load 'consult
-  ;;   (add-to-list 'consult-buffer-filter
-  ;;                "^\\*Man " t))
-  )
+               "^\\*Man " t))
 
 (use-package re-builder
   :ensure nil
@@ -2545,8 +2518,6 @@ surrounded by actual boundaries."
   (setopt standard-dark-palette-overrides
           '((fg-prompt cyan)
             ;; (bg-main "#181818") ;;   tsoding
-            ;; (bg-prose-block-delimiter "#312f34")
-            ;; (bg-prose-block-contents "#29272c")
             (cursor "#f9d82b")))
 
   (setopt standard-light-palette-overrides
