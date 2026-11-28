@@ -2572,6 +2572,7 @@ surrounded by actual boundaries."
 (use-package spacious-padding
   :after (standard-themes)
   :ensure t
+  :hook (after-init . spacious-padding-mode)
   :custom
   (spacious-padding-subtle-mode-line nil)
   (spacious-padding-widths
@@ -2589,9 +2590,7 @@ surrounded by actual boundaries."
            :header-line-active spacious-padding-line-active
            :header-line-inactive spacious-padding-line-inactive))
 
-  (setq spacious-padding-subtle-frame-lines nil)
-
-  (spacious-padding-mode))
+  (setq spacious-padding-subtle-frame-lines nil))
 
 (use-package logos
   :ensure t
