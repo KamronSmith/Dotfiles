@@ -2871,8 +2871,12 @@ surrounded by actual boundaries."
                   t))))
 
 (use-package kam-elisp
-  :after (elisp-mode)
-  :ensure nil)
+  :ensure nil
+  :bind
+  (:map emacs-lisp-mode-map
+        ("C-c C-j" . kam-elisp-eval-and-print-last-sexp))
+  (:map lisp-interaction-mode-map
+        ("C-c C-j" . kam-elisp-eval-and-print-last-sexp)))
 
 ;; (use-package sh-mode
 ;;   :ensure nil

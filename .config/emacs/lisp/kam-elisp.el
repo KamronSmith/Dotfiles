@@ -47,5 +47,24 @@
   (interactive)
   (insert ";;;###autoload"))
 
+;;;###autoload
+(defun kam-elisp-eval-and-print-last-sexp ()
+  "Evaluate and print expression before point like `eval-print-last-sexp'.
+Prepend a comment to the return value. Also copy the return value to the
+`kill-ring' and set the mark to where point was before inserting the
+return value."
+  (declare (interactive-only t))
+  (interactive)
+  (if-let* ((string (thing-at-point 'sexp :no-properties))
+            (_ (not (string-prefix-p ";" string)))
+            (expression (read string)))
+      (let ((return-value (eval expression)))
+        (kill-new (format "%S" return-value))
+        (message "Copied `%s'" return-value)
+        (push-mark (point))
+        (insert (format "\n%S\n" return-value))
+        (string-insert-rectangle (+ (mark) 1) (- (point) 1) ";; => "))
+    (user-error "No expression at point")))
+
 (provide 'kam-elisp)
 ;;; kam-elisp.el ends here
