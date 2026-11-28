@@ -162,6 +162,7 @@ When called interactively without a prefix numeric argument, ARG is 1."
   "A DWIM command for killing.
 If the region is active, kill the region. Else, kill ARG lines.
 When called interactively without a numeric prefix argument, ARG is 1."
+  (declare (interactive-only t))
   (interactive "p")
   (cond ((region-active-p)
          (kill-region nil nil t)
@@ -176,6 +177,7 @@ When called interactively without a numeric prefix argument, ARG is 1."
 If the region is active, copy the region. Else, copy ARG lines to the
 `kill-ring'. When called interactively without a numeric prefix
 argument, ARG is 1."
+  (declare (interactive-only t))
   (interactive "p")
   (cond ((region-active-p)
          (kill-ring-save nil nil t)
@@ -210,6 +212,7 @@ instead."
 With optional numeric prefix ARG, duplicate ARGth line from point. When
 optional prefix argument (\\[universal-prefix-argument]) ARG
 is given, duplicate the line immediately above point."
+  (declare (interactive-only t))
   (interactive "P")
   (cond ((consp arg)
          (let ((text))
@@ -239,6 +242,7 @@ is given, duplicate the line immediately above point."
 ;;;###autoload
 (defun kam-delete-pair-dwim ()
   "Delete pair following or preceding point."
+  (declare (interactive-only t))
   (interactive)
   (if (eq (point) (cdr (bounds-of-thing-at-point 'sexp)))
       (delete-pair -1)
@@ -272,6 +276,7 @@ When called interactively without a prefix numeric argument, ARG is 1."
 (defun kam-join-line-dwim (&optional arg)
   "Join ARG lines.
 When called interactively without a prefix numeric argument, ARG is 1."
+  (declare (interactive-only t))
   (interactive "p")
   (save-excursion
     (set-mark (point))
@@ -283,6 +288,7 @@ When called interactively without a prefix numeric argument, ARG is 1."
 (defun kam-open-line-dwim (&optional arg)
   "Open ARG lines and indent them to the proper place.
 When called interactively without a prefix numeric argument, ARG is 1."
+  (declare (interactive-only t))
   (interactive "p")
   (save-excursion
     (open-line arg)
@@ -344,6 +350,7 @@ bound to \\[yank-pop])."
 (defun kam-indent-dwim ()
   "Indent the current defun in `prog-mode' or paragraph in `text-mode'.
 If the region is active, indent the region."
+  (declare (interactive-only t))
   (interactive)
   (if (region-active-p)
       (indent-region (region-beginning) (region-end))
@@ -366,6 +373,7 @@ If the region is active, indent the region."
 (defun kam-narrow-or-widen-dwim (&optional p)
   "If the buffer is narrowed, it widens. Otherwise, it narrows intelligently.
 Intelligently means: region, subtree, or defun, whichever applies first."
+  (declare (interactive-only t))
   (interactive "P")
   (declare (interactive-only t))
   (cond ((and (buffer-narrowed-p) (not p)) (widen))
