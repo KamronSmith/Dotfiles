@@ -21,11 +21,18 @@
   :group 'kam-gptel
   :type 'string)
 
+(define-derived-mode claude-mode org-mode "Claude"
+  "Major mode for interacting with the Claude LLM.")
+
 ;;;###autoload
 (defun claude ()
-  "Get a Claude buffer."
+  "Get or pop to a `claude-mode' buffer."
   (interactive)
-  (pop-to-buffer (gptel "*Claude*")))
+  (let ((buf (or (get-buffer "*Claude*")
+                 (gptel "*Claude*"))))
+    (with-current-buffer buf
+      (claude-mode)
+      (pop-to-buffer buf))))
 
 (provide 'kam-gptel)
 ;;; kam-gptel.el ends here
