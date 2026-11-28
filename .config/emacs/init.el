@@ -334,7 +334,6 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
   ("M-DEL" . kam-control-backspace)
   ("C-x k" . kam-kill-current-buffer)
   ("C-x n" . kam-narrow-or-widen-dwim)
-  ("C-x C-e" . kam-eval-current-sexp)
   ("C-M-y" . kam-yank-undo)
   ("C-M-z" . kam-delete-pair-dwim)
   (:map ctl-x-x-map
@@ -2751,6 +2750,7 @@ surrounded by actual boundaries."
                        kam-mode-line-vc-branch
                        kam-mode-line-eglot
                        kam-mode-line-decolorify
+                       kam-mode-line-switcher
                        kam-mode-line-display-time))
     (put construct 'risky-local-variable t))
 
@@ -2777,6 +2777,8 @@ surrounded by actual boundaries."
                   kam-mode-line-process
                   kam-mode-line-eglot
                   kam-mode-line-decolorify
+                  " "
+                  kam-mode-line-switcher
                   " "
                   mode-line-format-right-align
                   ;; kam-mode-line-vc-branch

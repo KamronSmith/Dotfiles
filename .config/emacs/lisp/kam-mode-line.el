@@ -323,6 +323,15 @@ Specific to the current window's mode-line.")
       ""))
   "Mode line construct for displaying if the current buffer has `kam-decolorify-mode' enabled.")
 
+(defvar-local kam-mode-line-switcher
+  '(:eval
+    (if (and (featurep 'switcher)
+             switcher-mode
+             (not (window-next-buffers)))
+        (propertize "CUR" 'face 'underline))
+    "")
+  "Mode line construct for displaying if the current buffer is the head of `window-prev-buffers'.")
+
 (defvar-local kam-mode-line-display-time
   '(:eval
     (if display-time-mode
