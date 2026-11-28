@@ -334,7 +334,8 @@ Specific to the current window's mode-line.")
 
 (defvar-local kam-mode-line-mark-active
   '(:eval
-    (if mark-active
+    (if (and mark-active
+             (not (bound-and-true-p rectangle-mark-mode)))
         (propertize "  " 'face 'kam-mode-line-indicator-orange-bg)
       ""))
   "Mode line construct for displaying if the mark is active.")
