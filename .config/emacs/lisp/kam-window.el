@@ -78,7 +78,7 @@ When there is more than one `tab-bar-mode' tab, THING is a tab."
    ((and (length> (window-list) 1)
          arg)
     (kill-buffer-and-window))
-   ((and (featurep 'tab-bar)
+   ((and (bound-and-true-p tab-bar-mode)
          (length> (tab-bar-tabs) 1))
     (tab-close))
    (t
@@ -127,7 +127,7 @@ With universal prefix ARG, run in the next window."
     (next-buffer arg)))
 
 ;;;###autoload
-(defun kam-prev-buffer (&optional arg)
+(defun kam-previous-buffer (&optional arg)
   "Switch to the previous ARGth buffer.
 With universal prefix ARG, run in the next window."
   (interactive "P")
@@ -198,7 +198,7 @@ Only split if there is no split, and only split into left and right windows."
   "Run interactive COMMAND in AW selected window."
   (let* ((command-str (copy-sequence (symbol-name command))))
     `(defun ,(intern (format "kam-aw-%s" (string-remove-prefix "kam-" command-str))) (window)
-       ,(format "Perform `%s' in AW selected WINDOW." command)
+       ,(format "Perform `%s' in AW-selected WINDOW." command)
        (aw-switch-to-window window)
        (call-interactively #',command))))
 
