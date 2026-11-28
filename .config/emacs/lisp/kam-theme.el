@@ -48,11 +48,13 @@ See `kam-favorite-themes'."
             kam-favorite-themes))))
 
 (defvar kam-theme-face-change-functions
-  '(kam-denote-custom-faces-setup
+  '(
+    ;; kam-denote-custom-faces-setup
     kam-standard-themes-custom-faces-setup
-    kam-olivetti-custom-faces-setup
-    kam-hl-line-custom-faces-setup
-    kam-org-custom-faces-setup)
+    ;; kam-olivetti-custom-faces-setup
+    ;; kam-hl-line-custom-faces-setup
+    ;; kam-org-custom-faces-setup
+    )
   "List of functions that update faces across the configuration.
 See `kam-theme-update-custom-faces'.")
 
@@ -60,8 +62,8 @@ See `kam-theme-update-custom-faces'.")
   "Function to update faces on theme change."
   (dolist (func kam-theme-face-change-functions)
     (funcall func))
-  (when kam-decolorify-mode
-    (kam-decolorify--turn-off-colors)))
+  (when decolorify-mode
+    (decolorify-mode -1)))
 
 (defun kam-standard-themes-custom-faces-setup ()
   "Set up custom faces with `standard-themes'."

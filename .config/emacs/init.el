@@ -532,13 +532,13 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
   ("C-x C-3" . kam-split-window-right)
   ("C-<left>" . kam-previous-buffer)
   ([remap quit-window] . kam-quit-window)
-  (:map dired-mode-map
-        ([kam-i] . kam-split-window-right))
+  ;; (:map dired-mode-map
+  ;;       ([kam-i] . kam-split-window-right))
   (:map kam-override-mode-map
         ("M-o" . kam-ace-window))
-  (:map pixel-scroll-precision-mode-map
-        ("<prior>" . kam-scroll-up)
-        ("<next>" . kam-scroll-down))
+  ;; (:map pixel-scroll-precision-mode-map
+  ;;       ("<prior>" . kam-scroll-up)
+  ;;       ("<next>" . kam-scroll-down))
   (:repeat-map kam-window-repeat-map
                ("<left>" . kam-previous-buffer))
   :config
