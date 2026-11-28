@@ -9,6 +9,7 @@ hl.on("hyprland.start", function ()
                             hl.exec_cmd("/usr/bin/flatpak run --branch=preview --arch=x86_64 --command=mouseless-wrapper --file-forwarding net.sonuscape.mouseless")
                             hl.exec_cmd("hyprpaper")
                             hl.exec_cmd("udiskie")
+                            hl.exec_cmd("syncthing")
                         end)
 
 hl.monitor({
