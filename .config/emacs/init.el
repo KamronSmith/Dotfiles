@@ -3538,24 +3538,22 @@ surrounded by actual boundaries."
 
 (use-package visible-mark
   :demand t
-  :after (kam-theme standard-themes)
   :ensure t
+  :hook (after-init . global-visible-mark-mode)
   :init
   (defface kam-visible-mark-face
     `((t nil))
     "Visible mark")
   :custom
   (visible-mark-max 1)
-  (visible-mark-faces `(,kam-visible-mark-face))
+  (visible-mark-faces `(kam-visible-mark-face))
   :custom-face
   (visible-mark-active
    ((t (:foreground ,(modus-themes-get-color-value 'fg-main)
                     :background ,(modus-themes-get-color-value 'bg-search-static)))))
   (kam-visible-mark-face
    ((t (:foreground ,(modus-themes-get-color-value 'fg-main)
-                    :background ,(modus-themes-get-color-value 'bg-search-static)))))
-  :config
-  (global-visible-mark-mode))
+                    :background ,(modus-themes-get-color-value 'bg-search-static))))))
 
 (kam-when-system-type 'gnu/linux
   (use-package elfeed
