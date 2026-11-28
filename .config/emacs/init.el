@@ -2685,8 +2685,16 @@ surrounded by actual boundaries."
   :if (package-installed-p 'nerd-icons)
   :after (corfu nerd-icons)
   :ensure t
+  :hook (corfu-mode . nerd-icons-corfu-mode)
   :config
-  (add-to-list 'corfu-margin-formatters #'nerd-icons-corfu-formatter))
+  (define-minor-mode nerd-icons-corfu-mode
+    "Display icons for completions in `corfu-mode'."
+    :lighter nil
+    (if nerd-icons-corfu-mode
+        (add-to-list 'corfu-margin-formatters #'nerd-icons-corfu-formatter)
+      (setq corfu-margin-formatters (seq-remove (lambda (formatter)
+                                                  (eq formatter 'nerd-icons-corfu-formatter))
+                                                corfu-margin-formatters)))))
 
 (use-package nerd-icons-completion
   :after (nerd-icons marginalia)
