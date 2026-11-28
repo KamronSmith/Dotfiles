@@ -2901,6 +2901,10 @@ surrounded by actual boundaries."
   :hook (magit-ediff-quit . kam-ediff-cleanup)
   :bind
   ("C-x g" . magit-status)
+  (:map magit-status-mode-map
+        ("C-<tab>" . kam-magit-up-and-cycle-section)
+        ("C-c C-n" . magit-section-forward-sibling)
+        ("C-c C-p" . magit-section-backward-sibling))
   (:map vc-prefix-map
         ("b" . magit-branch)
         ("d" . magit-dispatch)
@@ -2908,6 +2912,9 @@ surrounded by actual boundaries."
         ("l" . magit-log-current)
         ("P" . magit-push-current)
         ("F" . magit-pull-branch))
+  (:repeat-map kam-magit-status-repeat-map
+               ("C-n" . magit-section-forward-sibling)
+               ("C-p" . magit-section-backward-sibling))
   :custom
   (magit-display-buffer-function 'magit-display-buffer-fullframe-status-v1)
   (magit-bury-buffer-function 'magit-restore-window-configuration)
@@ -2935,7 +2942,13 @@ surrounded by actual boundaries."
     (interactive)
     (kam-with-directory kam-projects-directory
       (call-interactively 'magit-clone))
-    (kam-project-update-list)))
+    (kam-project-update-list))
+
+  (defun kam-magit-up-and-cycle-section ()
+    "Cycle the nearest section at point."
+    (interactive)
+    (magit-section-up)
+    (magit-section-cycle (magit-section-at))))
 
 (use-package forge
   :after (magit)
