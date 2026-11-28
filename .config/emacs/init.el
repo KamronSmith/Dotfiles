@@ -296,8 +296,9 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
       (setopt trash-directory (expand-file-name ".Trash" kam-home-directory))
       (setopt insert-directory-program (executable-find "gls"))
       (menu-bar-mode)
-      (add-to-list 'default-frame-alist '(ns-appearance . dark))
-      (add-to-list 'default-frame-alist '(ns-transparent-titlebar . t))
+      (kam-add-all-to-list 'default-frame-alist
+                           '((ns-appearance . dark)
+                             (ns-transparent-titlebar . t)))
       (require 'kam-mac))
     (kam-font-setup))
 
@@ -620,11 +621,9 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
       (apply orig-fn args)
       (setopt-local centered-cursor-mode t)))
 
-  (add-to-list 'ccm-ignored-commands
-               'ultra-scroll)
-
-  (add-to-list 'ccm-ignored-commands
-               'kam-keyboard-escape-quit-dwim))
+  (kam-add-all-to-list 'ccm-ignored-commands
+                       '(ultra-scroll
+                         kam-keyboard-escape-quit-dwim)))
 
 (use-package ultra-scroll
   :ensure t
@@ -950,10 +949,9 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
     (add-to-list 'consult-buffer-filter
                  "^\\*Error\\*" t))
 
-  (add-to-list 'switch-to-prev-buffer-skip-regexp
-               "\\*Shell Command\\*" t)
-  (add-to-list 'switch-to-prev-buffer-skip-regexp
-               "\\*Error\\*" t))
+  (kam-add-all-to-list 'switch-to-prev-buffer-skip-regexp
+                       '("\\*Shell Command\\*"
+                         "\\*Error\\*")))
 
 (use-package apropos
   :ensure nil
@@ -1093,13 +1091,9 @@ surrounded by actual boundaries."
   (remote-file-name-inhibit-locks t)
   (remote-file-name-inhibit-auto-save-visited t)
   :config
-  (add-to-list 'tramp-connection-properties
-               (list (regexp-quote "/sudo::")
-                     "login-program" (executable-find "env")))
-
-  (add-to-list 'tramp-connection-properties
-               (list (regexp-quote "/sudo::")
-                     "remote-shell" (executable-find "env")))
+  (kam-add-all-to-list 'tramp-connection-properties
+                       '((regexp-quote "/sudo::" "login-program" (executable-find "env"))
+                         (regexp-quote "/sudo::" "remote-shell" (executable-find "env"))))
 
   (connection-local-set-profile-variables
    'remote-direct-async-process
@@ -1351,9 +1345,9 @@ surrounded by actual boundaries."
   :config
   (advice-add #'register-preview :override #'consult-register-window)
   ;; (add-to-list 'consult-preview-allowed-hooks 'global-org-modern-mode)
-  (add-to-list 'consult-preview-allowed-hooks 'visual-line-mode)
-  (add-to-list 'consult-preview-allowed-hooks 'decolorify-mode)
-  (add-to-list 'consult-preview-allowed-hooks 'display-line-numbers-mode)
+  (kam-add-all-to-list 'consult-preview-allowed-hooks '(visual-line-mode
+                                                        display-line-numbers-mode
+                                                        decolorify-mode))
 
   (advice-add 'consult--jump :around 'kam-centered-cursor-mode-advice)
   (advice-add 'consult--jump :around 'kam-display-command-same-window)
@@ -1362,17 +1356,17 @@ surrounded by actual boundaries."
   (dolist (cmd '(consult-buffer consult-ripgrep consult-fd))
     (advice-add cmd :before (lambda (&rest _) (push-mark (point) t nil))))
 
-  (add-to-list 'consult-buffer-filter
-               "-shell\\*$")
-  (add-to-list 'consult-buffer-filter
-               "\\*Customize ")
-  (add-to-list 'consult-buffer-filter
-               "-eshell\\*$"))
+  (kam-add-all-to-list 'consult-buffer-filter
+                       '("-shell\\*$"
+                         "\\*Customize "
+                         "-eshell\\*$")))
 
 (use-package kam-consult
+  :demand t
   :after (consult)
   :ensure nil
   :bind
+  ([remap imenu] . kam-consult-project-imenu)
   (:map search-map
         ("M-p" . kam-consult-line-symbol-at-point)
         ("M-r" . kam-consult-ripgrep-symbol-at-point))

@@ -45,6 +45,12 @@ system."
        ,@body
        (message ""))))
 
+(defun kam-add-all-to-list (list-var elems)
+  "Append every element in ELEMS to LIST-VAR.
+ELEMS should be a list of elements."
+  (dolist (elem elems)
+    (add-to-list list-var elem t)))
+
 (defun kam-disable-command (cmd)
   "Disable command CMD."
   (put cmd 'disabled t))
