@@ -2880,8 +2880,10 @@ surrounded by actual boundaries."
   :ensure nil
   :bind
   (:map emacs-lisp-mode-map
+        ("C-c C-e" . kam-eval-current-sexp)
         ("C-c C-j" . kam-elisp-eval-and-print-last-sexp))
   (:map lisp-interaction-mode-map
+        ("C-c C-e" . kam-eval-current-sexp)
         ("C-c C-j" . kam-elisp-eval-and-print-last-sexp)))
 
 ;; (use-package sh-mode
