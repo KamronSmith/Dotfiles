@@ -48,22 +48,18 @@
   (with-current-buffer buffer
     (decolorify-mode 1)))
 
-(defun decolorify--turn-off-color (face color weight)
+(defun decolorify--turn-off-color (face color)
   (setq cookie (face-remap-add-relative face
-                                        :foreground (modus-themes-get-color-value `,color)
-                                        :weight `,weight))
+                                        :foreground (modus-themes-get-color-value `,color)))
   (push cookie decolorify-cookies))
 
 (defun decolorify--turn-off-colors ()
   "Turn off the colors."
   (dolist (face decolorify-faces)
     (let* ((face-name (car face))
-           (color (plist-get (cdr face) :color))
-           (weight (plist-get (cdr face) :weight)))
+           (color (plist-get (cdr face) :color)))
       (decolorify--turn-off-color face-name
-                                  color
-                                  weight))))
-
+                                  color))))
 
 (defun decolorify--setup ()
   "Setup function for `decolorify-mode'."
