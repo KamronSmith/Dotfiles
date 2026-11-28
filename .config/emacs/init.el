@@ -3535,6 +3535,7 @@ surrounded by actual boundaries."
                       :weight 'bold))
 
 (use-package visible-mark
+  :demand t
   :after (kam-theme standard-themes)
   :ensure t
   :init
@@ -3543,7 +3544,7 @@ surrounded by actual boundaries."
     "Visible mark")
   :custom
   (visible-mark-max 1)
-  (visible-mark-faces `(kam-visible-mark-face))
+  (visible-mark-faces `(,kam-visible-mark-face))
   :custom-face
   (visible-mark-active
    ((t (:foreground ,(modus-themes-get-color-value 'fg-main)
