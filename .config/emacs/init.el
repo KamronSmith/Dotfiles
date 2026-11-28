@@ -3808,9 +3808,15 @@ With optional ARG, open browser in EWW."
 (use-package kam-gptel
   :after (gptel)
   :ensure nil
+  :config
+  (kam-add-all-to-list 'gptel-directives
+                       '((brutal . kam-gptel--brutal-directive)
+                         (tutor . kam-gptel--tutor-directive))))
+
+(use-package claude
+  :ensure nil
   :commands
-  (claude
-   chatgpt))
+  (claude))
 
 (use-package denote
   :demand t
