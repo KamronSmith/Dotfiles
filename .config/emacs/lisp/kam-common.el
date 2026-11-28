@@ -37,6 +37,14 @@ system."
   `(let ((default-directory "/sudo::"))
      ,@body))
 
+(defmacro kam-run-silently (&rest body)
+  "Run BODY forms silently."
+  (declare (indent 1) (debug (sexp def-body)))
+  `(let ((inhibit-message t))
+     (progn
+       ,@body
+       (message ""))))
+
 (defun kam-disable-command (cmd)
   "Disable command CMD."
   (put cmd 'disabled t))
