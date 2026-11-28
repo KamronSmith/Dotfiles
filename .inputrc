@@ -10,5 +10,6 @@ set echo-control-characters off
 set colored-stats on
 set colored-completion-prefix on
 
+"\e[105;5u": complete
 "\C-H": backward-kill-word
 "\C-W": kill-whole-line

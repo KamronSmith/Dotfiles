@@ -54,5 +54,6 @@ compinit
 bindkey -e
 bindkey -e '^w' kill-whole-line
 bindkey -e '^\b' backward-kill-word
+bindkey '\e[105;5u' expand-or-complete
 
 stty -ixon # stops ctrl-s from freezing the terminal
