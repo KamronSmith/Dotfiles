@@ -2349,7 +2349,7 @@ surrounded by actual boundaries."
         ("n" . kam-project-new))
   :config
   (setq project-switch-commands
-	(seq-remove (lambda (x)
+        (seq-remove (lambda (x)
                       (member x kam-project-switch-commands-to-remove))
                     project-switch-commands))
 
@@ -2802,7 +2802,7 @@ surrounded by actual boundaries."
 (use-package prog-mode
   :ensure nil
   :hook ((prog-mode . kam-prog-mode-setup)
-	 (prog-mode . auto-fill-mode))
+         (prog-mode . auto-fill-mode))
   ;; :bind
   ;; (:map prog-mode-map
   ;;       ("RET" . newline))
@@ -3795,8 +3795,8 @@ With optional ARG, open browser in EWW."
   :config
   (setq gptel-default-mode 'org-mode)
   (setq gptel-model (gptel-make-anthropic "Claude"
-		      :stream t
-		      :key gptel-api-key))
+                      :stream t
+                      :key gptel-api-key))
   (setq gptel-highlight-methods '(face))
 
   (gptel-highlight-mode))
