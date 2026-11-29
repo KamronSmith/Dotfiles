@@ -299,6 +299,10 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
                            '((ns-appearance . dark)
                              (ns-transparent-titlebar . t)))
       (require 'kam-mac))
+    (when (display-graphic-p)
+      (when (boundp 'pgtk-wait-for-event-timeout)
+        (setopt pgtk-wait-for-event-timeout .001)
+        (pgtk-use-im-context nil)))
     (kam-font-setup))
 
   (kam-disable-command 'narrow-to-region)
