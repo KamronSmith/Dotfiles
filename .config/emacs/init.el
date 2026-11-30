@@ -648,8 +648,7 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
         ("o" . dired-do-open)
         ("R" . dired-do-rename)
         ("\\" . dired-create-empty-file)
-        ("C-w" . dired-do-delete)
-        ("M-w" . dired-copy-filename-as-kill))
+        ("C-w" . dired-do-delete))
   :custom
   (dired-listing-switches "-AGFhlt --group-directories-first --time-style=long-iso")
   (dired-clean-confirm-killing-deleted-buffers nil)
@@ -704,6 +703,7 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
 
 (use-package wdired
   :ensure nil
+  :after (dired)
   :hook (wdired-mode . kam-wdired-mode-setup)
   :bind
   (:map dired-mode-map
