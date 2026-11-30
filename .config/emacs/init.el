@@ -29,7 +29,12 @@
   (package-native-compile t)
   (package-vc-allow-build-commands t)
   :config
-  (package-initialize))
+  (package-initialize)
+
+  (add-to-list 'display-buffer-alist
+               '((major-mode . package-menu-mode)
+                 (display-buffer-pop-up-window
+                  display-buffer-same-window))))
 
 (use-package native-compile
   :ensure nil
