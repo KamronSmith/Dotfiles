@@ -69,10 +69,6 @@
 (use-package emacs
   :ensure nil
   :init
-  (defvar-keymap kam-repeat-map
-    :doc "General repeat map"
-    :repeat t)
-
   (defvar-keymap kam-override-mode-map
     :doc "Keymap for `kam-override-mode'.
 Enable that mode to its keybindings take over those of the major mode.")
@@ -1234,7 +1230,7 @@ surrounded by actual boundaries."
         ("C-<return>" . minibuffer-force-complete-and-exit)
         ;; ("C-g" . kam-keyboard-escape-quit-dwim)
         )
-  (:repeat-map kam-repeat-map
+  (:repeat-map kam-vertico-repeat-map
                ("C-n" . vertico-next-group)
                ("C-p" . vertio-previous-group))
   :custom
