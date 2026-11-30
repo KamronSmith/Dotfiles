@@ -22,7 +22,7 @@
     (font-lock-property-name-face . (:color fg-main))
     (font-lock-preprocessor-face . (:color fg-main))
     (font-lock-keyword-face . (:color fg-main :weight regular))
-    (font-lock-type-face . (:color fg-main)))
+    (font-lock-type-face . (:color fg-main :weight regular)))
   "Alist of faces that decolorify should turn off."
   :type '(alist :key-type symbol :value-type (plist :key-type symbol :value-type symbol))
   :group 'decolorify)
@@ -48,18 +48,22 @@
   (with-current-buffer buffer
     (decolorify-mode 1)))
 
-(defun decolorify--turn-off-color (face color)
-  (setq cookie (face-remap-add-relative face
-                                        :foreground (modus-themes-get-color-value `,color)))
+(defun decolorify--turn-off-color (face color &optional weight)
+  "Apply COLOR and optional WEIGHT to FACE."
+  (if weight
+      (setq cookie (face-remap-add-relative face :foreground (modus-themes-get-color-value `,color) :weight `,weight))
+    (setq cookie (face-remap-add-relative face :foreground (modus-themes-get-color-value `,color))))
   (push cookie decolorify-cookies))
 
 (defun decolorify--turn-off-colors ()
   "Turn off the colors."
   (dolist (face decolorify-faces)
     (let* ((face-name (car face))
-           (color (plist-get (cdr face) :color)))
-      (decolorify--turn-off-color face-name
-                                  color))))
+           (color (plist-get (cdr face) :color))
+           (weight (plist-get (cdr face) :weight)))
+      (if weight
+          (decolorify--turn-off-color face-name color weight)
+        (decolorify--turn-off-color face-name color)))))
 
 (defun decolorify--setup ()
   "Setup function for `decolorify-mode'."
