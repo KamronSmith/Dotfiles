@@ -1684,7 +1684,8 @@ surrounded by actual boundaries."
                (goto-char pt)
                (call-interactively #',command))
            (select-window
-            (cdr (ring-ref avy-ring 0)))))))
+            (cdr (ring-ref avy-ring 0)))
+           t))))
 
   (kam-avy-command embark-act)
   (kam-avy-command embark-dwim)
