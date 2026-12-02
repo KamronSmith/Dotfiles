@@ -3091,7 +3091,10 @@ surrounded by actual boundaries."
   :config
   (add-to-list 'xref-prompt-for-identifier 'xref-find-references t)
   (add-to-list 'display-buffer-alist '((category . xref-jump)
-                                       (display-buffer-same-window display-buffer-reuse-window))))
+                                       (display-buffer-same-window display-buffer-reuse-window)))
+
+  (dolist (cmd '(xref-find-references xref-find-definitions))
+    (advice-add cmd :before 'kam-push-global-mark-advice)))
 
 (use-package diff-mode
   :ensure nil
