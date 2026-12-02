@@ -1883,13 +1883,16 @@ surrounded by actual boundaries."
 (use-package link-menu
   :ensure nil
   :after (link-hint)
+  :commands
+  (link-menu-open)
   :bind
   (:map help-mode-map
         ("m" . link-menu-open))
   (:map Info-mode-map
         ("m" . link-menu-open))
-  (:map Man-mode-map
-        ("m" . link-menu-open)))
+  ;; (:map Man-mode-map
+  ;;       ("m" . link-menu-open))
+  )
 
 (use-package smartparens
   :ensure t
