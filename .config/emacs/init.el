@@ -1464,7 +1464,7 @@ surrounded by actual boundaries."
   :bind
   ([remap describe-bindings] . embark-bindings)
   ("C-." . embark-act)
-  ("C-;" . embark-dwim)
+  ("C-," . embark-dwim)
   (:map minibuffer-local-map
         ("C-." . embark-act)
         ("C-c C-c" . embark-export)
@@ -1701,7 +1701,7 @@ surrounded by actual boundaries."
     (push-mark pt t t))
 
   (setf (alist-get ?. avy-dispatch-alist) 'kam-avy-embark-act)
-  (setf (alist-get ?\; avy-dispatch-alist) 'kam-avy-embark-dwim)
+  (setf (alist-get ?, avy-dispatch-alist) 'kam-avy-embark-dwim)
   (setf (alist-get ?v avy-dispatch-alist) 'kam-avy-xref-find-definitions)
   (setf (alist-get ?w avy-dispatch-alist) 'kam-avy-kill-dwim)
   (setf (alist-get ?h avy-dispatch-alist) 'kam-avy-kill-ring-save-dwim)
