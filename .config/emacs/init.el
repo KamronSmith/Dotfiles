@@ -571,6 +571,7 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
 (use-package kam-comment
   :ensure nil
   :bind
+  ("C-;" . kam-comment-dwim)
   ("C-M-;" . kam-comment-todo)
   :custom
   (comment-empty-lines t)
