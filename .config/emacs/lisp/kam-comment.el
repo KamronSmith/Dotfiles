@@ -32,7 +32,7 @@
      keywords nil nil nil 'kam-comment--keyword-history default)))
 
 (defun kam-comment--format (keyword)
-  "Format string using KEYWORD." 
+  "Format string using KEYWORD."
   (format "%s: " keyword))
 
 (defun kam-comment--format-comment (string)
@@ -78,7 +78,7 @@ comment is appended to the line with `comment-indent'."
 
 ;;;###autoload
 (defun kam-comment-todo ()
-  "Comment with a TODO"
+  "Comment with a TODO keyword."
   (interactive)
   (kam-comment-keyword "TODO"))
 

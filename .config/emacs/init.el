@@ -1676,7 +1676,7 @@ surrounded by actual boundaries."
   (avy-timeout-seconds 1.0)
   :config
   (defmacro kam-avy-command (command)
-    "Go to Avy-selected char and run COMMAND interactively."
+    "Go to an Avy-selected character and run COMMAND interactively."
     (let ((command-str (copy-sequence (symbol-name command))))
       `(defun ,(intern (format "kam-avy-%s" (string-remove-prefix "kam-" command-str))) (pt)
          ,(format "Perform `%s' at Avy-selected PT." command)
@@ -1699,6 +1699,7 @@ surrounded by actual boundaries."
   (kam-avy-command kam-consult-ripgrep-symbol-at-point)
 
   (defun kam-avy-mark-to-char (pt)
+    "Push mark at PT."
     (push-mark pt t t))
 
   (setf (alist-get ?. avy-dispatch-alist) 'kam-avy-embark-act)

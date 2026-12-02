@@ -52,6 +52,7 @@
       nil)))
 
 (defun link-menu--get-names (links)
+  "Return a list of names of links from LINKS."
   (mapcar (lambda (link)
             (plist-get link :args))
           links))
@@ -67,7 +68,7 @@
 
 ;;;###autoload
 (defun link-menu-open ()
-  "test"
+  "Create a menu of links using `completing-read' and open the chosen link."
   (interactive)
   (let* ((links (link-menu--get-links))
          (names (link-menu--get-names links))
