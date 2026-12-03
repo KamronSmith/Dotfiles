@@ -175,10 +175,14 @@ When called interactively without a prefix numeric argument, ARG is 1."
 ;;;###autoload
 (defun kam-kill-dwim (&optional arg)
   "A DWIM command for killing.
-If the region is active, kill the region. Else, kill ARG lines.
+If the region is active, kill the region, else kill the current line.
+With optional universal prefix (\\[universal-argument]) ARG, append the
+kill to the `kill-ring'. With numeric prefix ARG, kill that many lines.
 When called interactively without a numeric prefix argument, ARG is 1."
-  (declare (interactive-only t))
-  (interactive "p")
+  (interactive "P")
+  (when (consp arg)
+    (append-next-kill)
+    (setq arg 1))
   (cond ((region-active-p)
          (kill-region nil nil t)
          (setq this-command 'kill-region))
