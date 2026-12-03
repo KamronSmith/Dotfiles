@@ -10,7 +10,7 @@
 (require 'grep)
 (require 'kam-window)
 (require 'project)
-(require 'hide-cursor-mode)
+(require 'hide-cursor)
 
 (defgroup kam-search ()
   "Extensions and functions related to searching."

@@ -2561,6 +2561,7 @@ surrounded by actual boundaries."
 
 (use-package hide-cursor
   :ensure nil
+  :demand t
   :hook (dired-mode . hide-cursor-mode))
 
 (use-package ef-themes
