@@ -1282,9 +1282,8 @@ surrounded by actual boundaries."
     "List of configurations for minimal Vertico multiform.")
 
   (setopt vertico-multiform-categories
-          `((embark-keybinding grid)
-            (file (vertico-sort-override-function . vertico-sort-history-alpha)
-                  (:keymap . vertico-directory-map))))
+          '((embark-keybinding grid)
+            (file (vertico-sort-function . vertico-sort-history-alpha))))
 
   (setopt vertico-multiform-commands
           '((jinx-correct grid (vertico-grid-annotate . 20))

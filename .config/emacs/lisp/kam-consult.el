@@ -329,7 +329,7 @@ Please see `kam-consult-excluded-preview-buffer-names' and
                     :initial (abbreviate-file-name default-directory)
                     :require-match mustmatch
                     :predicate pred
-                    :sort nil
+                    ;; :sort t
                     :category 'file
                     :history 'file-name-history))))
 
