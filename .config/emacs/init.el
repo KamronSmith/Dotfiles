@@ -2019,50 +2019,23 @@ surrounded by actual boundaries."
   :ensure nil
   :hook (org-mode . kam-org-mode-setup)
   :bind
-  (("C-c o" . kam-org-map)
-   :map org-mode-map
-   ("<prior>" . kam-scroll-down)
-   ("<next>" . kam-scroll-up)
-   ("C-<return>" . org-metaup)
-   ("C-<up>" . org-previous-visible-heading)
-   ("C-<down>" . org-next-visible-heading)
-   ("C-<left>" . kam-prev-buffer)
-   ("C-<right>" . kam-next-buffer)
-   ("M-<up>" . kam-org-metaup)
-   ("M-<down>" . kam-org-metadown)
-   ("M-<return>" . org-meta-return)
-   ("C-<backspace>" . kam-control-backspace)
-   ;; ("C-<tab>" . kam-org-up-and-fold-heading)
-   ;; ("C-M-<return>" . org-insert-subheading)
-   ("<return>" . org-return)
-   ("C-j" . kam-join-line-dwim)
-   ("C-'" . org-edit-src-code)
-   ("M-m" . kam-mark-line)
-   ("M-i" . kam-indent-dwim)
-   ("M-h" . mark-paragraph)
-   ("C-M-<up>" . kam-org-control-metaup)
-   ("C-M-<down>" . kam-org-control-metadown)
-   ("C-M-<left>" . org-do-promote)
-   ("C-M-<right>" . org-do-demote)
-   ("C-M-<return>" . org-meta-return)
-   ("C-M-h" . org-mark-subtree)
-   ("C-M-m" . kam-mark-point-to-end-of-line)
-   ("C-x C-v" . org-mark-element)
-   ("C-x k" . kam-kill-current-buffer)
-   ("C-x n" . kam-narrow-or-widen-dwim)
-   ("C-c C-x C-b" . org-tree-to-indirect-buffer)
-   ("C-c <kam-i>" . org-toggle-item)
-   :map org-src-mode-map
-   ("C-'" . org-edit-src-exit)
-   ("C-<backspace>" . kam-control-backspace)
-   :map kam-org-map
-   ("l" . kam-consult-org-heading-link)
-   ("i" . org-toggle-item)
-   ("p" . org-set-property)
-   ("n" . kam-org-insert-notes-drawer)
-   :repeat-map kam-org-repeat-map
-   ("C-p" . org-previous-visible-heading)
-   ("C-n" . org-next-visible-heading))
+  (:map org-mode-map
+        ("C-<return>" . org-metaup)
+        ("C-<up>" . org-previous-visible-heading)
+        ("C-<down>" . org-next-visible-heading)
+        ("M-<return>" . org-meta-return)
+        ("<return>" . org-return)
+        ("C-'" . org-edit-src-code)
+        ("M-h" . mark-paragraph)
+        ("C-M-<left>" . org-do-promote)
+        ("C-M-<right>" . org-do-demote)
+        ("C-M-<return>" . org-meta-return)
+        ("C-M-h" . org-mark-subtree)
+        ("C-x C-v" . org-mark-element)
+        ("C-c C-x C-b" . org-tree-to-indirect-buffer)
+        ("C-c <kam-i>" . org-toggle-item))
+  (:map org-src-mode-map
+        ("C-'" . org-edit-src-exit))
   :custom
   (org-auto-align-tags nil)
   (org-M-RET-may-split-line nil)
@@ -2091,12 +2064,6 @@ surrounded by actual boundaries."
   (org-log-into-drawer t)
   (org-use-sub-superscripts '{})
   :config
-  (require 'kam-org)
-
-  (defvar-keymap kam-org-map
-    :doc "Keymap for Org-related commands."
-    :prefix t)
-
   (defun kam-org-mode-setup ()
     "Setup function for `org-mode'."
     (visual-line-mode 1)
@@ -2274,6 +2241,42 @@ surrounded by actual boundaries."
 (use-package org-cycle
   :ensure nil
   :after (org))
+
+(use-package kam-org
+  :ensure nil
+  :init
+  (defvar-keymap kam-org-map
+    :doc "Keymap for Org-related commands."
+    :prefix t)
+  :hook (org-mode . kam-org-custom-faces-setup)
+  :bind
+  ("C-c o" . kam-org-map)
+  (:map org-mode-map
+        ("C-<left>" . kam-prev-buffer)
+        ("C-<right>" . kam-next-buffer)
+        ("C-<backspace>" . kam-control-backspace)
+        ("<prior>" . kam-scroll-down)
+        ("<next>" . kam-scroll-up)
+        ("M-<up>" . kam-org-metaup)
+        ("M-<down>" . kam-org-metadown)
+        ("C-j" . kam-join-line-dwim)
+        ("M-m" . kam-mark-line)
+        ("M-i" . kam-indent-dwim)
+        ("C-M-<up>" . kam-org-control-metaup)
+        ("C-M-<down>" . kam-org-control-metadown)
+        ("C-M-m" . kam-mark-point-to-end-of-line)
+        ("C-x k" . kam-kill-current-buffer)
+        ("C-x n" . kam-narrow-or-widen-dwim))
+  (:map kam-org-map
+        ("l" . kam-consult-org-heading-link)
+        ("i" . org-toggle-item)
+        ("p" . org-set-property)
+        ("n" . kam-org-insert-notes-drawer))
+  (:map org-src-mode-map
+        ("C-<backspace>" . kam-control-backspace))
+  (:repeat-map kam-org-repeat-map
+               ("C-p" . org-previous-visible-heading)
+               ("C-n" . org-next-visible-heading)))
 
 (use-package ox-latex
   :ensure nil
@@ -2541,8 +2544,7 @@ surrounded by actual boundaries."
 (use-package kam-theme
   :after (standard-themes spacious-padding)
   :hook ((hl-line-mode . kam-hl-line-custom-faces-setup)
-         (olivetti-mode . kam-olivetti-custom-faces-setup)
-         (org-mode . kam-org-custom-faces-setup))
+         (olivetti-mode . kam-olivetti-custom-faces-setup))
   :ensure nil
   :commands
   (kam-standard-themes-reload-theme
