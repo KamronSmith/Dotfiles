@@ -1113,7 +1113,7 @@ surrounded by actual boundaries."
   (recentf-autosave-interval 300)
   (recentf-max-saved-items 5000)
   (recentf-max-menu-items 5000)
-  ;; (recentf-auto-cleanup (if (daemonp) 300 'never))
+  (recentf-auto-cleanup 'never)
   (recentf-exclude '("^/\\(?:ssh\\|su\\|sudo\\)?:"))
   (recentf-save-file (expand-file-name "recentf" kam-emacs-cache-directory))
   (recentf-show-messages nil)
