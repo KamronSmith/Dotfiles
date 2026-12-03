@@ -327,8 +327,11 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
   ("C-M-y" . kam-yank-undo)
   ("C-M-z" . kam-delete-pair-dwim)
   (:map ctl-x-x-map
-        ("g" . kam-revert-buffer))
+        ("g" . kam-revert-buffer)
+        ("f" . kam-find-init-file))
   (:map emacs-lisp-mode-map
+        ("C-j" . kam-join-line-dwim))
+  (:map kam-prog-override-mode-map
         ("C-j" . kam-join-line-dwim)))
 
 (use-package minibuffer
@@ -2820,9 +2823,6 @@ Enable that mode for its keybindings to take over those of the current major mod
   :hook ((prog-mode . kam-prog-mode-setup)
          (prog-mode . kam-prog-override-mode)
          (prog-mode . auto-fill-mode))
-  :bind
-  (:map kam-prog-override-mode-map
-        ("C-j" . kam-join-line-dwim))
   :config
   (defun kam-prog-mode-setup ()
     "Setup function for `prog-mode'."
