@@ -626,6 +626,7 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
   :hook (after-init . ultra-scroll-mode))
 
 (use-package dired
+  :demand t
   :ensure nil
   :hook ((dired-mode . hl-line-mode)
          (dired-mode . dired-hide-details-mode)
