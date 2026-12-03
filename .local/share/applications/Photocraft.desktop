@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Photocraft
+Comment=Image Editor
+Exec=/home/kam/.local/bin/photocraft
+Icon=Photocraft
+Terminal=false
+Categories=System;Utility;
+StartupNotify=true
+StartupWMClass=Photocraft
+Keywords=Photocraft;
+# Actions=new-window;
+# Mimetype=inode/directory;
