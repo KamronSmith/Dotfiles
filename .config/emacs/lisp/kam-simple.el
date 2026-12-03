@@ -174,11 +174,12 @@ When called interactively without a prefix numeric argument, ARG is 1."
 
 ;;;###autoload
 (defun kam-kill-dwim (&optional arg)
-  "A DWIM command for killing.
+  "Kill DWIM.
 If the region is active, kill the region, else kill the current line.
 With optional universal prefix (\\[universal-argument]) ARG, append the
 kill to the `kill-ring'. With numeric prefix ARG, kill that many lines.
 When called interactively without a numeric prefix argument, ARG is 1."
+  (declare (interactive-only t))
   (interactive "P")
   (when (consp arg)
     (append-next-kill)
@@ -192,10 +193,12 @@ When called interactively without a numeric prefix argument, ARG is 1."
 
 ;;;###autoload
 (defun kam-kill-ring-save-dwim (&optional arg)
-  "A DWIM command for copying.
+  "Copy DWIM.
 If the region is active, copy the region. Else, copy current line to the
-`kill-ring'. When called interactively without a numeric prefix
-argument, ARG is 1."
+`kill-ring'. With optional universal prefix (\\[universal-argument])
+ARG, append the line or selection to the `kill-ring'. With optional
+numeric prefix ARG, copy that many lines. When called interactively
+without a numeric prefix argument, ARG is 1."
   (declare (interactive-only t))
   (interactive "P")
   (when (consp arg)
@@ -205,7 +208,7 @@ argument, ARG is 1."
          (kill-ring-save (region-beginning) (region-end))
          (setq this-command 'kill-ring-save))
         (t
-         (kam-copy-line-as-kill (prefix-numeric-value arg))
+         (kam-copy-line-as-kill arg)
          (setq this-command 'kill-ring-save))))
 
 ;;;###autoload
@@ -393,13 +396,14 @@ If the region is active, indent the region."
   (funcall indent-line-function))
 
 ;;;###autoload
-(defun kam-narrow-or-widen-dwim (&optional p)
-  "If the buffer is narrowed, it widens. Otherwise, it narrows intelligently.
+(defun kam-narrow-or-widen-dwim ()
+  "If the buffer is narrowed, it widens. Otherwise, narrow intelligently.
 Intelligently means: region, subtree, or defun, whichever applies first."
   (declare (interactive-only t))
-  (interactive "P")
+  (interactive)
   (declare (interactive-only t))
-  (cond ((and (buffer-narrowed-p) (not p)) (widen))
+  (cond ((buffer-narrowed-p)
+         (widen))
         ((region-active-p)
          (narrow-to-region (region-beginning) (region-end)))
         (t (narrow-to-defun))))
