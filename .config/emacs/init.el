@@ -284,20 +284,6 @@ Enable that mode to its keybindings take over those of the major mode.")
 Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
     (kam-when-system-type 'gnu/linux
       (setopt x-meta-keysym 'meta))
-    (kam-when-system-type 'darwin
-      (global-text-scale-adjust 1)
-      (setopt mac-option-key-is-meta t)
-      (setopt mac-command-key-is-meta t)
-      (setopt mac-control-modifier 'control)
-      (setopt mac-command-modifier 'meta)
-      (setopt mac-option-modifier 'meta)
-      (setopt trash-directory (expand-file-name ".Trash" kam-home-directory))
-      (setopt insert-directory-program (executable-find "gls"))
-      (menu-bar-mode)
-      (kam-add-all-to-list 'default-frame-alist
-                           '((ns-appearance . dark)
-                             (ns-transparent-titlebar . t)))
-      (require 'kam-mac))
     (when (display-graphic-p)
       (when (boundp 'pgtk-wait-for-event-timeout)
         (setopt pgtk-wait-for-event-timeout .001)
@@ -3939,7 +3925,24 @@ With optional ARG, open browser in EWW."
     :custom
     (osx-trash-command "trash -F")
     :config
-    (osx-trash-setup)))
+    (osx-trash-setup))
+
+  (use-package kam-mac
+    :custom
+    (mac-option-key-is-meta t)
+    (mac-command-key-is-meta t)
+    (mac-control-modifier 'control)
+    (mac-command-modifier 'meta)
+    (mac-option-modifier 'meta)
+    (trash-directory (expand-file-name ".Trash" kam-home-directory))
+    (insert-directory-program (executable-find "gls"))
+    :config
+    (kam-add-all-to-list 'default-frame-alist
+                         '((ns-appearance . dark)
+                           (ns-transparent-titlebar . t)))
+
+    (global-text-scale-adjust 1)
+    (menu-bar-mode 1)))
 
 (use-package async
   :ensure t
