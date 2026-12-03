@@ -79,7 +79,7 @@
 Enable that mode to its keybindings take over those of the major mode.")
 
   (define-minor-mode kam-override-mode
-    "Enable the `kam-override-mode-map'."
+    "Enable `kam-override-mode-map'."
     :init-value nil
     :global t
     :keymap kam-override-mode-map)
@@ -2019,8 +2019,10 @@ surrounded by actual boundaries."
   ("C-M-q" . kam-kill-inner-sexp)
   ("C-M-m" . kam-mark-inner-sexp)
   ("C-M-o" . kam-forward-out-sexp)
-  (:map prog-mode-map
-        ("C-M-q" . kam-kill-inner-sexp)))
+  (:map kam-prog-override-mode-map
+        ("C-M-q" . kam-kill-inner-sexp)
+        ("C-M-m" . kam-mark-inner-sexp)
+        ("C-M-o" . kam-forward-out-sexp)))
 
 (use-package org
   :ensure nil
@@ -2818,11 +2820,22 @@ surrounded by actual boundaries."
 
 (use-package prog-mode
   :ensure nil
+  :init
+  (defvar-keymap kam-prog-override-mode-map
+    :doc "Keymap for `kam-prog-override-mode'.
+Enable that mode for its keybindings to take over those of the current major mode.")
+
+  (define-minor-mode kam-prog-override-mode
+    "Enable `kam-prog-override-mode-map'."
+    :init-value nil
+    :global nil
+    :keymap kam-prog-override-mode-map)
   :hook ((prog-mode . kam-prog-mode-setup)
+         (prog-mode . kam-prog-override-mode)
          (prog-mode . auto-fill-mode))
-  ;; :bind
-  ;; (:map prog-mode-map
-  ;;       ("RET" . newline))
+  :bind
+  (:map kam-prog-override-mode-map
+        ("C-j" . kam-join-line-dwim))
   :config
   (defun kam-prog-mode-setup ()
     "Setup function for `prog-mode'."
