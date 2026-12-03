@@ -330,21 +330,22 @@ bound to \\[yank-pop])."
   (kill-region (line-beginning-position) (point)))
 
 ;;;###autoload
-(defun kam-delete-from-point-to-beginning-text ()
-  "Delete from the point up to and including the text."
+(defun kam-delete-from-point-to-beginning-of-line ()
+  "Delete from `point' to the beginning of the line."
   (interactive)
-  (while (or (not (kam-line-only-spaces-or-symbols-p))
-             (bolp))
-    (delete-char -1)))
+  (delete-region (line-beginning-position) (point)))
 
 ;;;###autoload
 (defun kam-control-backspace ()
   "Kill the word behind point. If the line is empty, join it with the previous line."
   (interactive)
-  (if (or (kam-line-empty-before-point-p)
-          (bolp))
-      (join-line)
-    (backward-kill-word 1)))
+  (cond ((bolp)
+         (join-line))
+        ((kam-line-only-spaces-or-symbols-p)
+         (let ((str (buffer-substring-no-properties (line-beginning-position) (point))))
+           (kill-append str t)
+           (kam-delete-from-point-to-beginning-of-line)))
+        (t (backward-kill-word 1))))
 
 ;;;###autoload
 (defun kam-transpose-chars ()
