@@ -325,7 +325,7 @@ bound to \\[yank-pop])."
 
 ;;;###autoload
 (defun kam-kill-from-point-to-beginning-of-line ()
-  "Kill from the point to the beginning of the line."
+  "Kill from `point' to the beginning of the line."
   (interactive)
   (kill-region (line-beginning-position) (point)))
 
