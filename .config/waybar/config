@@ -18,6 +18,7 @@
   ],
 
   "modules-right": [
+    "custom/screenshot",
     "custom/terminal",
     "mpris",
     "pulseaudio",
@@ -101,6 +102,12 @@
     "format-icons": "",
     "on-click": "ghostty"
   },
+
+  "custom/screenshot": {
+    "format": "{icon}",
+    "format-icons": "󰹑",
+    "on-click": "~/.dotfiles/.local/bin/screenshot.sh"
+  }
 
   // "custom/emacs" : {
   //   "format": "{icon}",
