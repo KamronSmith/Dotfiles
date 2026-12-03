@@ -89,6 +89,7 @@ Enable that mode to its keybindings take over those of the major mode.")
 
   :hook ((after-init . kam-emacs-setup)
          (after-init . kam-font-setup)
+         (after-init . blink-cursor-mode)
          (after-save . executable-make-buffer-file-executable-if-script-p)
          (visual-line-mode . visual-wrap-prefix-mode))
   :bind
