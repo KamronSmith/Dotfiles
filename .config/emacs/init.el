@@ -3567,7 +3567,7 @@ Enable that mode for its keybindings to take over those of the current major mod
   :hook (after-init . global-visible-mark-mode)
   :init
   (defface kam-visible-mark-face
-    `((t nil))
+    '((t nil))
     "Visible mark")
   :custom
   (visible-mark-max 1)
@@ -3741,6 +3741,8 @@ Enable that mode for its keybindings to take over those of the current major mod
 
 (use-package eww
   :ensure nil
+  :commands
+  (kam-browse-url-at-point)
   :bind
   (:map eww-mode-map
         ("SPC" . kam-scroll-down)
