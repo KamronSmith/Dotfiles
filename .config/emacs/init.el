@@ -88,6 +88,7 @@ Enable that mode to its keybindings take over those of the major mode.")
     :keymap kam-override-mode-map)
 
   :hook ((after-init . kam-emacs-setup)
+         (after-init . kam-font-setup)
          (after-save . executable-make-buffer-file-executable-if-script-p)
          (visual-line-mode . visual-wrap-prefix-mode))
   :bind
@@ -290,8 +291,7 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
     (when (display-graphic-p)
       (when (boundp 'pgtk-wait-for-event-timeout)
         (setopt pgtk-wait-for-event-timeout .001)
-        (pgtk-use-im-context nil)))
-    (kam-font-setup))
+        (pgtk-use-im-context nil))))
 
   (kam-disable-command 'narrow-to-region)
 
