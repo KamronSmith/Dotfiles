@@ -162,7 +162,7 @@ When called interactively without a numeric prefix argument, ARG is 1."
   (interactive "p")
   (save-excursion
     (kam-mark-line arg)
-    (kill-ring-save nil nil t)))
+    (kill-ring-save (region-beginning) (region-end))))
 
 ;;;###autoload
 (defun kam-kill-line (&optional arg)
@@ -184,7 +184,7 @@ When called interactively without a numeric prefix argument, ARG is 1."
     (append-next-kill)
     (setq arg 1))
   (cond ((region-active-p)
-         (kill-region nil nil t)
+         (kill-region (region-beginning) (region-end))
          (setq this-command 'kill-region))
         (t
          (kam-kill-line arg)
@@ -193,16 +193,19 @@ When called interactively without a numeric prefix argument, ARG is 1."
 ;;;###autoload
 (defun kam-kill-ring-save-dwim (&optional arg)
   "A DWIM command for copying.
-If the region is active, copy the region. Else, copy ARG lines to the
+If the region is active, copy the region. Else, copy current line to the
 `kill-ring'. When called interactively without a numeric prefix
 argument, ARG is 1."
   (declare (interactive-only t))
-  (interactive "p")
+  (interactive "P")
+  (when (consp arg)
+    (append-next-kill)
+    (setq arg 1))
   (cond ((region-active-p)
-         (kill-ring-save nil nil t)
+         (kill-ring-save (region-beginning) (region-end))
          (setq this-command 'kill-ring-save))
         (t
-         (kam-copy-line-as-kill arg)
+         (kam-copy-line-as-kill (prefix-numeric-value arg))
          (setq this-command 'kill-ring-save))))
 
 ;;;###autoload
