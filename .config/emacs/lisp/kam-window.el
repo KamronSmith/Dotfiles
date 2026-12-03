@@ -43,6 +43,21 @@ Check if the `window-width' or the `window-height' is less than
       (and (numberp split-height-threshold)
            (> (window-total-height) split-height-threshold))))
 
+(defun kam-window-store-layout (name &optional frame)
+  "Store the current frame's window configuration as frame parameter NAME.
+With optional argument FRAME, save that frame's window configuration."
+  (let ((frame (or frame
+                   (selected-frame))))
+    (set-frame-parameter frame
+                         `,name
+                         (window-state-get (frame-root-window)))))
+
+(defun kam-window-restore-layout (name &optional frame)
+  (if-let* ((frame (or frame (selected-frame)))
+            (layout (frame-parameter frame `,name)))
+      (window-state-put layout (frame-root-window) 'safe)
+    (error "No window configuration for `%s'" name)))
+
 ;;;###autoload
 (defun kam-quit-window (&optional arg)
   "Quit the window.

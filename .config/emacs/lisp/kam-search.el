@@ -32,6 +32,7 @@ To be used by `kam-occur-outline'."
 
 (defun kam-grep-mode-setup ()
   "Setup function for `grep-mode'."
+  (kam-window-store-layout 'grep)
   (hide-cursor-mode 1)
   (hl-line-mode 1))
 
@@ -40,10 +41,21 @@ To be used by `kam-occur-outline'."
   (hide-cursor-mode -1)
   (hl-line-mode -1))
 
+(defun kam-grep-quit ()
+  (interactive)
+  (kam-kill-current-buffer)
+  (kam-window-restore-layout 'grep))
+
 (defun kam-occur-mode-setup ()
   "Setup function for `occur-mode'."
+  (kam-window-store-layout 'occur)
   (hide-cursor-mode 1)
   (hl-line-mode 1))
+
+(defun kam-occur-quit ()
+  (interactive)
+  (kam-kill-current-buffer)
+  (kam-window-restore-layout 'occur))
 
 (defun kam-occur-edit-mode-setup ()
   "Setup function for `occur-edit-mode'."
@@ -163,6 +175,10 @@ use the currently selected window and not split the window."
   (let ((split-window-preferred-function #'kam-no-split-window)
         (display-buffer-base-action '(kam-display-buffer-use-most-recent-window)))
     (previous-error-no-select n)))
+
+(defun kam-search-quit ()
+  (interactive)
+  (kam-window-restore-layout 'grep))
 
 (defun kam-isearch-removed-failed-or-last-char ()
   "Remove failed part of search string, or last char if successful.

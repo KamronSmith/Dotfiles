@@ -86,9 +86,7 @@ Enable that mode to its keybindings take over those of the major mode.")
 
   :hook ((after-init . kam-emacs-setup)
          (after-save . executable-make-buffer-file-executable-if-script-p)
-         (visual-line-mode . visual-wrap-prefix-mode)
-         (occur-mode . kam-occur-mode-setup)
-         (occur-edit-mode . kam-occur-edit-setup))
+         (visual-line-mode . visual-wrap-prefix-mode))
   :bind
   ("TAB" . nil)
   ("<home>" . nil)
@@ -1820,8 +1818,6 @@ surrounded by actual boundaries."
 
 (use-package grep
   :ensure nil
-  :hook ((grep-mode . kam-grep-mode-setup)
-         (grep-edit-mode . kam-grep-edit-mode-setup))
   :bind
   (:map grep-mode-map
         ("C-c C-p" . compilation-previous-file)
@@ -1869,10 +1865,20 @@ surrounded by actual boundaries."
 
 (use-package kam-search
   :ensure nil
-  :hook (isearch-update-post . kam-isearch-goto-match-beginning)
+  :hook ((grep-mode . kam-grep-mode-setup)
+         (grep-edit-mode . kam-grep-edit-mode-setup)
+         (occur-mode . kam-occur-mode-setup)
+         (occur-edit-mode . kam-occur-edit-setup)
+         (isearch-update-post . kam-isearch-goto-match-beginning))
   :bind
   (:map isearch-mode-map
-        ("C-g" . kam-isearch-quit)))
+        ("C-g" . kam-isearch-quit))
+  (:map grep-mode-map
+        ("q" . kam-quit-window)
+        ("C-g" . kam-grep-quit))
+  (:map occur-mode-map
+        ("q" . kam-quit-window)
+        ("C-g" . kam-occur-quit)))
 
 (use-package link-hint
   :ensure t
