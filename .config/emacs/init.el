@@ -1376,7 +1376,7 @@ surrounded by actual boundaries."
             kam-consult-source-project-files
             kam-consult-source-project
             kam-consult-source-neighbor-file
-            kam-consult-source-bookmark
+            consult-source-bookmark
             kam-consult-source-recent-file
             ;; kam-consult-source-dired-history
             consult-source-hidden-buffer)))
