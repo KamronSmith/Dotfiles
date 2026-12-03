@@ -9,10 +9,15 @@
 (require 'spacious-padding)
 (require 'standard-themes)
 
+(defgroup kam-theme ()
+  "Extensions for my themes."
+  :group 'themes)
+
 ;;; Spacious-padding extensions
 (define-minor-mode kam-spacious-padding-subtle-mode-line-mode
   "Toggle the `spacious-padding-subtle-frame-lines' variable."
   :global t
+  :group 'kam-theme
   (if kam-spacious-padding-subtle-mode-line-mode
       (progn
         (setq spacious-padding-subtle-frame-lines
@@ -128,6 +133,7 @@ INCREMENT should be a number."
 (define-minor-mode kam-old-mode
   "Turn Emacs into an old application."
   :global t
+  :group 'kam-theme
   (if kam-old-mode
       (progn
         (menu-bar-mode 1)
