@@ -202,7 +202,7 @@ Only split if there is no split, and only split into left and right windows."
   "Clone the current buffer and narrow it."
   (interactive)
   (clone-indirect-buffer-other-window nil 'pop-to-buffer)
-  (kam-narrow-or-widen-dwim))
+  (call-interactively #'kam-narrow-or-widen-dwim))
 
 (defun kam-display-buffer-use-most-recent-window (buffer alist)
   "Display BUFFER in the most recently used window."
