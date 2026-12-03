@@ -14,6 +14,9 @@
 (when (not (file-exists-p kam-emacs-cache-directory))
   (make-directory kam-emacs-cache-directory t))
 
+(when (not (file-exists-p (expand-file-name "auto-saves" kam-emacs-cache-directory)))
+  (make-directory (expand-file-name "auto-saves" kam-emacs-cache-directory)))
+
 (use-package package
   :demand t
   :ensure nil
@@ -296,10 +299,7 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
 
   (keymap-global-set "C-M-(" 'insert-parentheses)
   (keymap-global-set "C-\"" 'kam-insert-quote)
-  (keymap-global-set "M-\"" 'kam-insert-quote)
-
-  (when (not (file-exists-p (expand-file-name "auto-saves" kam-emacs-cache-directory)))
-    (make-directory (expand-file-name "auto-saves" kam-emacs-cache-directory))))
+  (keymap-global-set "M-\"" 'kam-insert-quote))
 
 (use-package kam-simple
   :after (emacs)
