@@ -1321,7 +1321,8 @@ surrounded by actual boundaries."
   (:map project-prefix-map
         ("l" . consult-line-multi)
         ("i" . consult-imenu-multi)
-        ("b" . consult-project-buffer))
+        ("b" . consult-project-buffer)
+        ("g" . consult-ripgrep))
   :custom
   (register-preview-delay 0)
   (register-preview-function #'consult-register-format)
