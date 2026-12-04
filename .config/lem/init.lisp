@@ -15,16 +15,3 @@
 (setf lem/prompt-window::*fill-width* t)
 
 (setf lem-dashboard:*dashboard-enable* nil)
-
-(defvar *keymap*
-  (make-keymap :name '*help-keymap*)
-  "Keymap for help commands.")
-
-(define-key *global-keymap* "C-h" *keymap*)
-
-(define-keys *keymap*
-  ("b" 'lem-core/commands/help:describe-bindings)
-  ("f" 'lem-lisp-mode/internal:lisp-describe-symbol)
-  ("k" 'lem-core/commands/help::describe-key)
-  ("m" 'lem-core/commands/help::describe-mode))
-
