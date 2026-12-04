@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=WordCraft
+Comment=Writing and document design
+Exec=/home/kam/Software/wordcraft-0.20.0-linux-x86_64.AppImage %F
+Icon=ai.storyteller.wordcraft
+Terminal=false
+Categories=Office;WordProcessor;
+MimeType=application/msword;application/vnd.oasis.opendocument.text;application/vnd.openxmlformats-officedocument.wordprocessingml.document;
+StartupWMClass=ai.storyteller.wordcraft
+X-ArtCraft-Launcher=true

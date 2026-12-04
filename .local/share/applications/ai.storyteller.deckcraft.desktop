@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=DeckCraft
+Comment=Presentations and slide shows
+Exec="/home/kam/Software/deckcraft-0.20.0-linux-x86_64.AppImage" %F
+Icon=ai.storyteller.deckcraft
+Terminal=false
+Categories=Office;Presentation;
+MimeType=application/vnd.ms-powerpoint;application/vnd.oasis.opendocument.presentation;application/vnd.openxmlformats-officedocument.presentationml.presentation;
+StartupWMClass=ai.storyteller.deckcraft
+X-ArtCraft-Launcher=true

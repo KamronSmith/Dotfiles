@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=GridCraft
+Comment=Spreadsheets and data
+Exec="/home/kam/Software/gridcraft-0.20.0-linux-x86_64.AppImage" %F
+Icon=ai.storyteller.gridcraft
+Terminal=false
+Categories=Office;Spreadsheet;
+MimeType=application/vnd.oasis.opendocument.spreadsheet;application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+StartupWMClass=ai.storyteller.gridcraft
+X-ArtCraft-Launcher=true
