@@ -331,6 +331,8 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
         ("f" . kam-find-init-file))
   (:map minibuffer-local-map
         ("C-g" . kam-keyboard-escape-quit-dwim))
+  (:map kam-override-mode-map
+        ("C-^" . kam-push-mark-no-activate))
   (:map kam-prog-override-mode-map
         ("C-j" . kam-join-line-dwim)))
 
