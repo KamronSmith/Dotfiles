@@ -1323,6 +1323,8 @@ surrounded by actual boundaries."
         ("i" . consult-imenu-multi)
         ("b" . consult-project-buffer)
         ("g" . consult-ripgrep))
+  (:map kam-override-mode-map
+        ("C-M-x" . consult-mode-command))
   :custom
   (register-preview-delay 0)
   (register-preview-function #'consult-register-format)
