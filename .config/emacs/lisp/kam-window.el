@@ -101,14 +101,14 @@ When there is more than one `tab-bar-mode' tab, THING is a tab."
 
 ;;;###autoload
 (defun kam-split-window-right ()
-  "Like the normal `split-window-right' but selects the newly formed window."
+  "Like the normal `split-window-right' but select the newly formed window."
   (interactive)
   (split-window-right)
   (windmove-right))
 
 ;;;###autoload
 (defun kam-split-window-below ()
-  "Like the normal `split-window-below', but splits the window at the root if there are two windows.
+  "Like the normal `split-window-below', but split the window at the root if there are two windows.
 Additionally, select the newly formed window."
   (interactive)
   (if (kam-two-windows-p)
