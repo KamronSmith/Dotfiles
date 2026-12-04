@@ -632,8 +632,7 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
   :demand t
   :ensure nil
   :hook ((dired-mode . hl-line-mode)
-         (dired-mode . dired-hide-details-mode)
-         (dired-after-readin . kam-dired-directory-add-to-history))
+         (dired-mode . dired-hide-details-mode))
   :bind
   (:map dired-mode-map
         ("<mouse-2>" . dired-mouse-find-file)
@@ -754,7 +753,8 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
 (use-package kam-dired
   :after (dired)
   :ensure nil
-  :hook (dired-mode . kam-dired-imenu-setup)
+  :hook ((dired-mode . kam-dired-mode-setup)
+         (dired-mode . kam-dired-imenu-setup))
   :bind
   (:map dired-mode-map
         ("R" . kam-dired-do-rename)
