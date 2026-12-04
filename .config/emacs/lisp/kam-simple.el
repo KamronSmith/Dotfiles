@@ -349,9 +349,10 @@ bound to \\[yank-pop])."
 (defun kam-control-backspace ()
   "Kill the word behind point. If the line is empty, join it with the previous line."
   (interactive)
-  (cond ((bolp)
+  (cond ((or (bolp)
+             (kam-line-empty-before-point-p))
          (join-line))
-        ((kam-line-only-spaces-or-symbols-p)
+        ((kam-line-only-spaces-or-symbols-before-point-p)
          (let ((str (buffer-substring-no-properties (line-beginning-position) (point))))
            (kill-append str t)
            (kam-delete-from-point-to-beginning-of-line)))

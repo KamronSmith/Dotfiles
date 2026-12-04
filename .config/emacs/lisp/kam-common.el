@@ -61,50 +61,45 @@ ELEMS should be a list of elements."
     (unless (file-exists-p target-dir)
       (make-directory target-dir t))))
 
-(defvar kam--line-regexp-alist
+(defvar kam-line-regexp-alist
   `((empty . "^[\s\t]*$")
     (indent . "^[[:blank:]]+")
     (non-empty . "^.+$")
     (list . "^\\([\s\t#*+]+\\|[0-9]+[^\s]?[).]+\\)")
     (heading . "^[=-\\*]+\\|[*]+")
-    (symbol . ,(rx (one-or-more (not alnum)))))
+    (symbol . ,(rx bol (one-or-more (not alnum) (not whitespace)) eol))
+    (spaces-or-symbols . ,(rx bol (one-or-more (or whitespace (not alnum))) eol)))
   "Alist of regexp types used by `kam-line-regexp-p'.")
 
-(defun kam-line-regexp-p (type &optional n)
+(defun kam-line-regexp-p (type)
   "Test for TYPE on the current line.
-TYPE is the car of a cons cell in `kam--line-regexp-alist'. It matches a
-regular expression. With optional N, search in the Nth line from point."
-  (save-excursion
-    (goto-char (line-beginning-position))
-    (and (not (bobp))
-         (or (beginning-of-line n) t)
-         (save-match-data
-           (looking-at
-            (alist-get type kam--line-regexp-alist))))))
+TYPE is the car of a cons cell in `kam-line-regexp-alist'. It matches a
+regular expression."
+  (when (and (not (bolp))
+             (string-match-p (alist-get type kam-line-regexp-alist)
+                             (buffer-substring-no-properties (line-beginning-position) (line-end-position))))))
 
-(defun kam-line-regexp-before-point-p (regex)
-  "Return non-nil when REGEX before `point'."
-  (when (string-match-p regex (buffer-substring-no-properties (line-beginning-position) (point)))
+(defun kam-line-regexp-before-point-p (type)
+  "Test for TYPE before point on the current line.
+TYPE is the car of a cons cell in `kam-line-regexp-alist'. It matches a
+regular expression."
+  (when (string-match-p (alist-get type kam-line-regexp-alist)
+                        (buffer-substring-no-properties (line-beginning-position) (point)))
     t))
 
 (defun kam-line-empty-before-point-p ()
   "Return non-nil if there are only spaces or tabs before the point on the current line."
-  (when (kam-line-regexp-before-point-p "^[\s\t]+$")
-    ))
+  (when (kam-line-regexp-before-point-p 'empty)
+    t))
 
-(defun kam-line-only-spaces-or-symbols-p ()
+(defun kam-line-only-spaces-or-symbols-before-point-p ()
   "Return non-nil if there are only spaces or punctuation on the current line."
-  (when (and (not (bolp))
-             (string-match-p (rx bos (one-or-more (or whitespace (not alnum))) eos)
-                             (buffer-substring-no-properties (line-beginning-position) (point))))
+  (when (kam-line-regexp-before-point-p 'spaces-or-symbols)
     t))
 
 (defun kam-line-only-symbols-before-point-p ()
   "Return non-nil if there are only symbols before point on the current line."
-  (when (and (not (bobp))
-             (string-match-p (rx bos (one-or-more (not alnum))
-                                 eos)
-                             (buffer-substring-no-properties (line-beginning-position) (point))))
+  (when (kam-line-regexp-before-point-p 'symbol)
     t))
 
 (defun kam-call-function-quietly (orig-fn &rest args)
