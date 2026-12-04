@@ -1088,9 +1088,9 @@ surrounded by actual boundaries."
   (remote-file-name-inhibit-locks t)
   (remote-file-name-inhibit-auto-save-visited t)
   :config
-  (kam-add-all-to-list 'tramp-connection-properties
-                       '((regexp-quote "/sudo::" "login-program" (executable-find "env"))
-                         (regexp-quote "/sudo::" "remote-shell" (executable-find "env"))))
+  ;; (kam-add-all-to-list 'tramp-connection-properties
+  ;;                      '((regexp-quote "/sudo::" "login-program" (executable-find "env"))
+  ;;                        (regexp-quote "/sudo::" "remote-shell" (executable-find "env"))))
 
   (connection-local-set-profile-variables
    'remote-direct-async-process
@@ -2394,7 +2394,6 @@ surrounded by actual boundaries."
 
 (use-package shell
   :ensure nil
-  :hook (shell-mode . kam-shell-mode-setup)
   :bind
   ("C-x s" . shell)
   ;; ([remap shell-command] . kam-shell-command)
@@ -2515,7 +2514,6 @@ surrounded by actual boundaries."
   :demand t
   ;; :after (kam-theme)
   :ensure t
-  :hook (standard-themes-after-load-theme . kam-theme-update-custom-faces)
   :init
   (standard-themes-take-over-modus-themes-mode 1)
   :config
@@ -2549,7 +2547,8 @@ surrounded by actual boundaries."
 
 (use-package kam-theme
   :after (standard-themes spacious-padding)
-  :hook ((hl-line-mode . kam-hl-line-custom-faces-setup)
+  :hook ((standard-themes-after-load-theme . kam-theme-update-custom-faces)
+         (hl-line-mode . kam-hl-line-custom-faces-setup)
          (olivetti-mode . kam-olivetti-custom-faces-setup))
   :ensure nil
   :commands
