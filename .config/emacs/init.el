@@ -266,6 +266,7 @@ Enable that mode to its keybindings take over those of the major mode.")
   (setq-default comment-column 0)
   (setq-default fill-column 100)
   (setq-default line-spacing nil)
+  (setq-default indent-tabs-mode nil)
   (prefer-coding-system 'utf-8)
   (set-language-environment "UTF-8")
   (set-default-coding-systems 'utf-8)
@@ -3251,8 +3252,7 @@ surrounded by actual boundaries."
   (defun kam-whitespace-mode-setup ()
     "Setup function for `whitespace-mode'."
     (add-to-list 'write-file-functions 'delete-trailing-whitespace)
-    ;; (kill-ring-deindent-mode)
-    ))
+    (add-to-list 'before-save-hook 'kam-untabify-buffer)))
 
 (use-package epa
   :ensure nil
@@ -3272,6 +3272,14 @@ surrounded by actual boundaries."
   :ensure nil
   :custom
   (auth-sources '("~/.authinfo.gpg")))
+
+(use-package make-mode
+  :ensure nil
+  :hook (makefile-mode . kam-makefile-mode-setup)
+  :config
+  (defun kam-makefile-mode-setup ()
+    "Setup function for `makefile-mode'."
+    (setq-local indent-tabs-mode t)))
 
 (use-package c-ts-mode
   :ensure nil

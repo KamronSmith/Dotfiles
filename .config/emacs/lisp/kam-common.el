@@ -230,5 +230,11 @@ from a file."
                               features))
                      features)))))
 
+(defun kam-untabify-buffer ()
+  "Convert tabs to spaces in the entire buffer."
+  (interactive)
+  (unless indent-tabs-mode
+    (untabify (point-min) (point-max))))
+
 (provide 'kam-common)
 ;;; kam-common.el ends here
