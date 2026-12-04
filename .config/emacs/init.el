@@ -329,8 +329,8 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
   (:map ctl-x-x-map
         ("g" . kam-revert-buffer)
         ("f" . kam-find-init-file))
-  (:map emacs-lisp-mode-map
-        ("C-j" . kam-join-line-dwim))
+  (:map minibuffer-local-map
+        ("C-g" . kam-keyboard-escape-quit-dwim))
   (:map kam-prog-override-mode-map
         ("C-j" . kam-join-line-dwim)))
 
@@ -343,7 +343,8 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
          (minibuffer-exit . kam-minibuffer-exit))
   :bind
   (:map minibuffer-local-map
-        ("<kam-i>" . completion-at-point))
+        ("<kam-i>" . completion-at-point)
+        ("C-<return>" . minibuffer-force-complete-and-exit))
   :custom
   (minibuffer-prompt-properties
    '(read-only t cursor-intangible t face minibuffer-prompt))
