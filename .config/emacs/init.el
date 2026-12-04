@@ -83,9 +83,15 @@ Enable that mode to its keybindings take over those of the major mode.")
 
   (define-minor-mode kam-override-mode
     "Enable `kam-override-mode-map'."
-    :init-value nil
+    :init-value t
     :global t
-    :keymap kam-override-mode-map)
+    (if kam-override-mode
+        (add-to-list 'emulation-mode-map-alists
+                     `(kam-override-mode . ,kam-override-mode-map))
+      (setq emulation-mode-map-alists
+            (seq-remove (lambda (map)
+                          (eq (car map) 'kam-override-mode))
+                        emulation-mode-map-alists))))
 
   :hook ((after-init . kam-emacs-setup)
          (after-init . kam-font-setup)
@@ -1997,19 +2003,17 @@ surrounded by actual boundaries."
   (mc/list-file (expand-file-name "mc-lists.el" kam-emacs-cache-directory)))
 
 (use-package expreg
+  :demand t
   :ensure t
   :bind
   ("C-&" . expreg-expand)
-  (:repeat-map expreg-repeat-map
+  (:repeat-map kam-expreg-repeat-map
                ("&" . expreg-expand)))
 
 (use-package kam-expreg
+  :after (expreg kam-prog-mode)
   :ensure nil
-  :hook (text-mode . kam-expreg-text-mode-setup)
   :bind
-  ("C-M-q" . kam-kill-inner-sexp)
-  ("C-M-m" . kam-mark-inner-sexp)
-  ("C-M-o" . kam-forward-out-sexp)
   (:map kam-prog-override-mode-map
         ("C-M-q" . kam-kill-inner-sexp)
         ("C-M-m" . kam-mark-inner-sexp)
@@ -2812,25 +2816,14 @@ surrounded by actual boundaries."
 
 (use-package prog-mode
   :ensure nil
-  :init
-  (defvar-keymap kam-prog-override-mode-map
-    :doc "Keymap for `kam-prog-override-mode'.
-Enable that mode for its keybindings to take over those of the current major mode.")
-
-  (define-minor-mode kam-prog-override-mode
-    "Enable `kam-prog-override-mode-map'."
-    :init-value nil
-    :global nil
-    :keymap kam-prog-override-mode-map)
   :hook ((prog-mode . kam-prog-mode-setup)
-         (prog-mode . kam-prog-override-mode)
-         (prog-mode . auto-fill-mode))
-  :config
-  (defun kam-prog-mode-setup ()
-    "Setup function for `prog-mode'."
-    (setopt-local truncate-lines t)
-    (setopt-local comment-auto-fill-only-comments t)
-    (indent-tabs-mode -1)))
+         (prog-mode . auto-fill-mode)))
+
+(use-package kam-prog-mode
+  :after (prog-mode)
+  :ensure nil
+  :hook ((prog-mode . kam-prog-mode-setup)
+         (prog-mode . kam-prog-override-mode)))
 
 (use-package conf-mode
   :ensure nil
