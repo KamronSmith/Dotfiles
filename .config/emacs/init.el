@@ -2934,7 +2934,7 @@ Enable that mode for its keybindings to take over those of the current major mod
         ("C-c C-p" . magit-section-backward-sibling))
   (:map vc-prefix-map
         ("b" . magit-branch)
-        ("d" . magit-dispatch)
+        ("g" . magit-dispatch)
         ("f" . magit-fetch-branch)
         ("l" . magit-log-current)
         ("P" . magit-push-current)
@@ -3406,7 +3406,8 @@ Enable that mode for its keybindings to take over those of the current major mod
   :bind
   (:map diff-hl-command-map
         ("n" . diff-hl-next-hunk)
-        ("p" . diff-hl-previous-hunk))
+        ("p" . diff-hl-previous-hunk)
+        ("r" . diff-hl-revert-hunk))
   :custom
   (diff-hl-flydiff-delay 0.4)
   (diff-hl-show-staged-changes nil)
