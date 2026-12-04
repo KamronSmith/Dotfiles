@@ -1,5 +1,30 @@
 local window_rules = {}
 
+hl.workspace_rule({
+    workspace = "1",
+    default_name = "a",
+    persistent = true,
+})
+
+hl.workspace_rule({
+    workspace = "2",
+    default_name = "b",
+    persistent = true,
+})
+
+hl.workspace_rule({
+    workspace = "3",
+    default_name = "c",
+    persistent = true,
+})
+
+hl.workspace_rule({
+    workspace = "4",
+
+    default_name = "b",
+    persistent = true,
+})
+
 hl.window_rule({
     name = "Fix Xwayland Drags",
     match = {
