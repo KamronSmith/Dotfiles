@@ -218,8 +218,8 @@ If the most current kill contains a newline character, create a new
 line below the point and insert the string to be yanked there. Else,
 just insert the yank.
 
-With optional prefix ARG (\\[universal-argument]), call `kam-yank-replace-line-or-region'
-instead."
+With optional prefix ARG (\\[universal-argument]), call
+`kam-yank-replace-line-or-region' instead."
   (interactive "P")
   (cond (arg
          (kam-yank-replace-line-or-region))
