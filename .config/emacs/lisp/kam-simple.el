@@ -36,13 +36,13 @@
 (defun kam-push-mark-no-activate ()
   "Push the mark at point, but don't activate it."
   (interactive)
-  (push-mark (point) t nil))
+  (push-mark nil nil nil))
 
 ;;;###autoload
 (defun kam-push-mark-no-message ()
   "Push the mark at point, but don't display a message."
   (interactive)
-  (push-mark (point) t t))
+  (push-mark nil t t))
 
 ;;;###autoload
 (defun kam-rename-file-and-buffer (name)
