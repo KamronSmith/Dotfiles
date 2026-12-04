@@ -508,13 +508,7 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
       (display-buffer-reuse-mode-window
        display-buffer-pop-up-window
        display-buffer-use-least-recent-window)
-      (mode occur-mode))
-     ("^\\*Pacman: "
-      (display-buffer-reuse-window display-buffer-in-side-window)
-      (side . bottom)
-      (window . root)
-      (window-height . 0.35)
-      (window-parameters . ((mode-line-format . none)))))))
+      (mode occur-mode)))))
 
 (use-package kam-window
   :after (window)
