@@ -116,12 +116,15 @@ Additionally, select the newly formed window."
     (split-window-below)))
 
 ;;;###autoload
-(defun kam-ace-window ()
-  "Like the normal `ace-window' command, but splits the window if there is only one window."
-  (interactive)
+(defun kam-ace-window (&optional arg)
+  "Like the normal `ace-window' command, but split the window if there is only one window."
+  (interactive "P")
   (if (one-window-p)
       (kam-split-window-right)
-    (call-interactively 'ace-window)))
+    (if arg
+        (let ((aw-dispatch-always nil))
+          (ace-window arg))
+      (call-interactively 'ace-window))))
 
 (defun kam-recenter-advice (&rest _)
   "Recenter the window.
