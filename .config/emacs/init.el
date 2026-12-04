@@ -3457,7 +3457,8 @@ Enable that mode for its keybindings to take over those of the current major mod
 
   (defun kam-ghostel-mode-setup ()
     "Setup function for `ghostel-mode'."
-    (visual-line-mode -1))
+    (visual-line-mode -1)
+    (centered-cursor-mode -1))
 
   (add-to-list 'project-switch-commands '(ghostel-project "Terminal" "t"))
 
