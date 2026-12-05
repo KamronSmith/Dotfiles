@@ -27,8 +27,6 @@
 	ui = auto
 [commit]
 	gpgsign = true
-[pull]
-	rebase = false
 [gpg]
 	program = gpg2
 	format = ssh
