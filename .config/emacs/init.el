@@ -2683,7 +2683,11 @@ surrounded by actual boundaries."
   (add-to-list 'nerd-icons-mode-icon-alist
                '(occur-edit-mode nerd-icons-faicon "nf-fa-pen" :face nerd-icons-blue))
   (add-to-list 'nerd-icons-mode-icon-alist
-               '(emureader-mode nerd-icons-faicon "nf-fa-book" :face nerd-icons-blue)))
+               '(emureader-mode nerd-icons-faicon "nf-fa-book" :face nerd-icons-blue))
+  (add-to-list 'nerd-icons-mode-icon-alist
+               '(calc-mode nerd-icons-faicon "nf-fa-calculator" :face nerd-icons-green))
+  (add-to-list 'nerd-icons-mode-icon-alist
+               '(calc-trail-mode nerd-icons-faicon "nf-fa-calculator" :face nerd-icons-green)))
 
 (use-package nerd-icons-dired
   :if (package-installed-p 'nerd-icons)
