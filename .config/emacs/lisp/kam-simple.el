@@ -359,6 +359,27 @@ bound to \\[yank-pop])."
         (t (backward-kill-word 1))))
 
 ;;;###autoload
+(defun kam-down-list (&optional arg)
+  "Move down into ARG lists.
+Strings are treated as lists. Also uses `down-list-function' if bound.
+With optional numeric ARG, do it that many times."
+  (interactive "p")
+  (let ((ppss (syntax-ppss)))
+    (cond
+     ((nth 3 ppss)
+      (user-error "At bottom level"))
+     ((bound-and-true-p down-list-function)
+      (funcall down-list-function arg))
+     ((save-excursion
+        (skip-syntax-forward " ")
+        (eq (char-syntax (following-char)) ?\"))
+      (skip-syntax-forward " ")
+      (forward-char 1))
+     ;; Otherwise, use standard down-list
+     (t
+      (down-list arg)))))
+
+;;;###autoload
 (defun kam-transpose-chars ()
   "Interchange the two characters behind the point."
   (interactive)

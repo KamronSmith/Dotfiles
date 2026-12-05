@@ -346,7 +346,8 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
   (:map kam-override-mode-map
         ("C-^" . kam-push-mark-no-activate))
   (:map kam-prog-override-mode-map
-        ("C-j" . kam-join-line-dwim)))
+        ("C-j" . kam-join-line-dwim)
+        ("C-M-d" . kam-down-list)))
 
 (use-package minibuffer
   :ensure nil
