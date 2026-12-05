@@ -2036,6 +2036,8 @@ surrounded by actual boundaries."
   :ensure nil
   :bind
   (:map kam-prog-override-mode-map
+        ("C-M-g" . kam-expreg-beginning-of-sexp)
+        ("C-M-l" . kam-expreg-end-of-sexp)
         ("C-M-q" . kam-kill-inner-sexp)
         ("C-M-m" . kam-mark-inner-sexp)
         ("C-M-o" . kam-forward-out-sexp)))
