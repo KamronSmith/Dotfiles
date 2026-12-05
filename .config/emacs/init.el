@@ -3976,6 +3976,7 @@ With optional ARG, open browser in EWW."
   :hook
   (dired-mode . dired-async-mode)
   :custom
+  (dired-async-skip-fast t)
   (async-quiet-switch "-q")
   (async-bytecomp-allowed-packages '(all))
   :config
