@@ -12,7 +12,7 @@
 
 (defun kam-dired-mode-setup ()
   "Setup function for `dired-mode'."
-  (setopt truncate-lines t))
+  (setopt-local truncate-lines t))
 
 (defvar kam-automount-directory (format "/run/media/%s" user-login-name)
   "Directory under which drives are mounted.")
