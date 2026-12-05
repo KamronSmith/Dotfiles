@@ -43,7 +43,7 @@ system."
   `(let ((inhibit-message t))
      (progn
        ,@body
-       (message ""))))
+       (message nil))))
 
 (defun kam-add-all-to-list (list-var elems)
   "Append every element in ELEMS to LIST-VAR.
@@ -180,8 +180,9 @@ them. Returns the filtered string."
   "Reload active minor MODE.
 MODE is a symbol that represents an active minor mode. See
 `kam-active-minor-modes' for reference."
-  (call-interactively mode)
-  (call-interactively mode))
+  (kam-run-silently
+      (call-interactively mode)
+    (call-interactively mode)))
 
 (defun kam-mark (bounds)
   "Mark between BOUNDS as a cons cell of beginning and end positions.
