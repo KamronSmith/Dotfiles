@@ -321,7 +321,6 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
   ([remap revert-buffer] . kam-revert-buffer)
   ("<escape>" . kam-keyboard-escape-quit-dwim)
   ("C-g" . kam-keyboard-escape-quit-dwim)
-  ("C-j" . kam-join-line-dwim)
   ("C-o" . kam-open-line-dwim)
   ("C-w" . kam-kill-dwim)
   ("C-y" . kam-yank)
