@@ -66,7 +66,9 @@ See `kam-theme-update-custom-faces'.")
 (defun kam-theme-update-custom-faces ()
   "Function to update faces on theme change."
   (dolist (func kam-theme-face-change-functions)
-    (funcall func)))
+    (funcall func))
+  (when decolorify-mode
+    (kam-reload-mode 'decolorify-mode)))
 
 (defun kam-standard-themes-custom-faces-setup ()
   "Set up custom faces with `standard-themes'."
