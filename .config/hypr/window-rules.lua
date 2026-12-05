@@ -78,9 +78,24 @@ hl.window_rule({
 })
 
 hl.window_rule({
+    name = "XDG Portal GTK Dialogs",
+    match = { class = "^xdg-desktop-portal-gtk$" },
+    center = true,
+    size = {
+        "monitor_w * 0.5",
+        "monitor_h * 0.5"
+    },
+    float = true
+})
+
+hl.window_rule({
     name = "Open File Dialog",
     match = { title = "^(Open File)(.*)$" },
     center = true,
+    size = {
+        "monitor_w * 0.5",
+        "monitor_h * 0.5"
+    },
     float = true
 })
 
@@ -88,6 +103,10 @@ hl.window_rule({
     name = "Select File Dialog",
     match = { title = "^(Select a File)(.*)$" },
     center = true,
+    size = {
+        "monitor_w * 0.5",
+        "monitor_h * 0.5"
+    },
     float = true,
 })
 
@@ -95,6 +114,10 @@ hl.window_rule({
     name = "Choose Wallpaper Dialog",
     match = { title = "^(Choose wallpaper)(.*)$" },
     center = true,
+    size = {
+        "monitor_w * 0.5",
+        "monitor_h * 0.5"
+    },
     float = true
 })
 
@@ -102,6 +125,10 @@ hl.window_rule({
     name = "Open Folder Dialog",
     match = { title = "^(Open Folder)(.*)$" },
     center = true,
+    size = {
+        "monitor_w * 0.5",
+        "monitor_h * 0.5"
+    },
     float = true
 })
 
@@ -109,6 +136,10 @@ hl.window_rule({
     name = "Save As Dialog",
     match = { title = "^(Save As)(.*)$" },
     center = true,
+    size = {
+        "monitor_w * 0.5",
+        "monitor_h * 0.5"
+    },
     float = true
 })
 
@@ -116,6 +147,10 @@ hl.window_rule({
     name = "Library Dialog",
     match = { title = "^(Library)(.*)$" },
     center = true,
+    size = {
+        "monitor_w * 0.5",
+        "monitor_h * 0.5"
+    },
     float = true
 })
 
@@ -124,6 +159,10 @@ hl.window_rule({
     name = "File Upload Dialog",
     match = { title = "^(File Upload)(.*)$" },
     center = true,
+    size = {
+        "monitor_w * 0.5",
+        "monitor_h * 0.5"
+    },
     float = true
 })
 
