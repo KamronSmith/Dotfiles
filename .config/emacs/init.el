@@ -1866,7 +1866,7 @@ surrounded by actual boundaries."
   :hook ((grep-mode . kam-grep-mode-setup)
          (grep-edit-mode . kam-grep-edit-mode-setup)
          (occur-mode . kam-occur-mode-setup)
-         (occur-edit-mode . kam-occur-edit-setup)
+         (occur-edit-mode . kam-occur-edit-mode-setup)
          (isearch-update-post . kam-isearch-goto-match-beginning))
   :bind
   (:map isearch-mode-map
