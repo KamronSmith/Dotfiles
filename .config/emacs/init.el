@@ -3982,9 +3982,13 @@ With optional ARG, open browser in EWW."
   (dired-mode . dired-async-mode)
   :custom
   (dired-async-skip-fast t)
+  (dired-async-message-function 'kam-dired-async-echo-area-message)
   (async-quiet-switch "-q")
   (async-bytecomp-allowed-packages '(all))
   :config
+  (defun kam-dired-async-echo-area-message (text _face &rest args)
+    (apply #'message text args))
+
   (async-bytecomp-package-mode))
 
 (require 'kam-tasks)
