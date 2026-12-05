@@ -278,16 +278,21 @@ Enable that mode to its keybindings take over those of the major mode.")
 
   (setenv "GPG_AGENT_INFO" nil)
 
+  (defvar kam-default-font-size
+    (cond ((kam-when-system-type 'darwin 160))
+          (t 150))
+    "Default font size for Emacs.")
+
   (defun kam-font-setup ()
     "Setup function for the font faces."
     (if (daemonp)
         (add-hook 'after-make-frame-functions
                   (lambda (frame)
                     (with-selected-frame frame
-                      (set-face-attribute 'default nil :font "Aporetic Sans Mono" :height 150 :weight 'regular :width 'regular)
+                      (set-face-attribute 'default nil :font "Aporetic Sans Mono" :height kam-default-font-size :weight 'regular :width 'regular)
                       (set-face-attribute 'fixed-pitch nil :font "Aporetic Sans Mono" :height 1.0 :weight 'regular :width 'regular)
                       (set-face-attribute 'variable-pitch nil :family "Newsreader" :height 1.0 :weight 'regular :width 'regular))))
-      (set-face-attribute 'default nil :font "Aporetic Sans Mono" :height 150 :weight 'regular :width 'regular)
+      (set-face-attribute 'default nil :font "Aporetic Sans Mono" :height kam-default-font-size :weight 'regular :width 'regular)
       (set-face-attribute 'fixed-pitch nil :font "Aporetic Sans Mono" :height 1.0 :weight 'regular :width 'regular)
       (set-face-attribute 'variable-pitch nil :family "Newsreader" :height 1.0 :weight 'regular :width 'regular)))
 
