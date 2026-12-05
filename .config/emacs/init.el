@@ -1073,6 +1073,21 @@ surrounded by actual boundaries."
         (reb-quit)
         (query-replace-regexp re replacement delimited beg end)))))
 
+(use-package calc
+  :ensure nil
+  :custom
+  (calc-inhibit-startup-message t)
+  :config
+  (setq calc-display-trail t)
+  (add-to-list 'display-buffer-alist
+               '((or (derived-mode . calc-mode)
+                     (derived-mode . calc-trail-mode))
+                 (display-buffer-reuse-mode-window
+                  display-buffer-in-side-window)
+                 (side . bottom)
+                 (mode . calc-mode)
+                 (window-height . 0.4))))
+
 (use-package tramp
   :ensure nil
   :custom
