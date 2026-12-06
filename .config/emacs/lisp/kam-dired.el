@@ -13,7 +13,7 @@
 
 (defun kam-dired-mode-setup ()
   "Setup function for `dired-mode'."
-  (setopt-local truncate-lines t))
+  (setq truncate-lines t))
 
 (defun kam-dired--sort-by (criteria &optional prefix-args)
   "Sort current Dired buffer according to CRITERIA and PREFIX-ARGS.
