@@ -144,14 +144,16 @@ of `completing-read-multiple'."
         (not flag))
     t))
 
-(defun kam-active-minor-modes ()
-  "Return a list of active minor modes for the current buffer."
-  (let ((active-modes))
-    (mapc (lambda (m)
-            (when (and (boundp m) (symbol-value m))
-              (push m active-modes)))
-          minor-mode-list)
-    active-modes))
+(defun kam-active-minor-modes (&optional buffer)
+  "Return a list of the active minor modes for the current buffer.
+With optional argument BUFFER, return a list of the active minor modes in that buffer."
+  (with-current-buffer (get-buffer (or buffer (current-buffer)))
+    (let ((active-modes))
+      (mapc (lambda (m)
+              (when (and (boundp m) (symbol-value m))
+                (push m active-modes)))
+            minor-mode-list)
+      active-modes)))
 
 (defun kam-buffer-hidden-p (buf)
   "Return non-nil if BUF is hidden."
