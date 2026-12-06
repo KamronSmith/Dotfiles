@@ -136,8 +136,8 @@ See `kam-theme-update-custom-faces'.")
   "Alist of my favorite fonts and their font sizes.")
 
 ;;;###autoload
-(defun kam-load-font (font)
-  "Choose a font from `kam-favorite-fonts'."
+(defun kam-load-favorite-font (font)
+  "Load FONT from `kam-favorite-fonts'."
   (interactive (list (completing-read
                       "Load font: "
                       kam-favorite-fonts)))
