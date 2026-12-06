@@ -3,7 +3,6 @@
 clion
 davinci-resolve
 google-chrome
-intellij-idea-community-edition
 java-debug
 jdtls
 mouseless

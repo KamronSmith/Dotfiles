@@ -18,6 +18,7 @@ btop
 btrfs-progs
 calibre
 ccls
+chromium
 clang
 cliphist
 cmake
@@ -59,6 +60,7 @@ hyprsunset
 ifuse
 imagemagick
 inkscape
+intellij-idea-oss
 iwd
 jq
 krita
