@@ -1,3 +1,5 @@
+;;; -*- mode: conf; -*-
+
 [Default Applications]
 application/epub+zip=emacsclient.desktop
 application/msword=ai.storyteller.wordcraft.desktop
