@@ -259,6 +259,7 @@ Enable that mode to its keybindings take over those of the major mode.")
   (x-select-request-type '(UTF8_STRING COMPOUND_TEXT TEXT STRING))
   (x-underline-at-descent-line t)
   (x-stretch-cursor nil)
+  (setopt-local-type-mismatch 'discard)
   :config
   (menu-bar-mode -1)
   (tool-bar-mode -1)
