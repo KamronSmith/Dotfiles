@@ -2552,6 +2552,7 @@ surrounded by actual boundaries."
   (standard-themes-load-theme 'standard-dark))
 
 (use-package kam-theme
+  :demand t
   :after (standard-themes spacious-padding)
   :hook ((after-init . kam-font-setup)
          (standard-themes-after-load-theme . kam-theme-update-custom-faces)
