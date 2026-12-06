@@ -269,6 +269,9 @@ Enable that mode to its keybindings take over those of the major mode.")
   (setq-default fill-column 100)
   (setq-default line-spacing nil)
   (setq-default indent-tabs-mode nil)
+
+  (setf (cdr (assq 'truncation fringe-indicator-alist)) '(nil nil))
+
   (prefer-coding-system 'utf-8)
   (set-language-environment "UTF-8")
   (set-default-coding-systems 'utf-8)
