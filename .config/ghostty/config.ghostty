@@ -9,12 +9,10 @@ font-family = Iosevka NFM
 # font-family-bold-italic = Iosevka NFM Bold Italic
 font-size = 20
 
+# This makes room for emacs in the terminal
+keybind=clear
 keybind=performable:ctrl+y=paste_from_clipboard
-keybind=performable:alt+w=copy_to_clipboard
-# keybind=performable:ctrl+v=scroll_page_up
-keybind=performable:alt+v=scroll_page_down
-# keybind=performable:ctrl+s=start_search
-# keybind=performable:ctrl+r=navigate_search
+# keybind=performable:alt+w=copy_to_clipboard
 
 shell-integration = zsh
 shell-integration-features = true
