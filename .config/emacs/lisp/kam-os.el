@@ -291,24 +291,21 @@ Additionally, save the updated list of installed packages in `kam-dotfiles-insta
   (async-shell-command "systemctl poweroff"))
 
 ;;;###autoload
-(defun kam-os-stop-emacs ()
+(defun kam-os-stop-emacsclient ()
   "Stop the Emacsclient server using Systemd."
   (interactive)
   (kam-os-stop-service "emacs"))
 
 ;;;###autoload
 (defun kam-os-restart-emacs ()
-  "Restart Emacs under a variety of operating systems."
+  "Restart Emacs under a variety of conditions."
   (interactive)
-  (cond
-   ((and (kam-when-system-type 'gnu/linux t)
-         (daemonp))
-    (kam-os-restart-service "emacs")
-    (run-hooks 'kill-emacs-hook))
-   ((kam-when-system-type 'gnu/linux t)
-    (restart-emacs))
-   ((kam-when-system-type 'darwin t)
-    (restart-emacs))))
+  (if (and (kam-when-system-type 'gnu/linux t)
+           (daemonp))
+      (progn
+        (kam-os-restart-service "emacs")
+        (run-hooks 'kill-emacs-hook))
+    (restart-emacs)))
 
 (defun kam-os--get-services ()
   "Return all of the running system services as a list of strings."
