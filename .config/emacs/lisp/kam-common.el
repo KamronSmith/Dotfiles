@@ -51,6 +51,18 @@ ELEMS should be a list of elements."
   (dolist (elem elems)
     (add-to-list list-var elem t)))
 
+(defun kam-write-to-file (file text &optional erase kill)
+  "Write TEXT to FILE.
+With optional argument ERASE, erase the buffer before writing. With
+optional argument KILL, kill the buffer after writing."
+  (with-current-buffer (find-file-noselect file t)
+    (when erase
+      (erase-buffer))
+    (insert text)
+    (save-buffer)
+    (when kill
+      (kill-buffer))))
+
 (defun kam-disable-command (cmd)
   "Disable command CMD."
   (put cmd 'disabled t))

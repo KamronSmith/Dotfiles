@@ -190,17 +190,15 @@ PACKAGES should be a list of strings."
 (defun kam-os--write-explicitly-installed-packages-to-file ()
   "Write all explicitly installed packages to associated files.
 They will be written to `kam-dotfiles-installed-system-packages-file'
-and `kam-dotfiles-installed-foreign-packages-file'"
-  (with-current-buffer (find-file-noselect kam-dotfiles-installed-system-packages-file t)
-    (erase-buffer)
-    (insert (mapconcat #'identity (kam-os--installed-packages-explicitly) "\n"))
-    (save-buffer)
-    (kill-buffer))
-  (with-current-buffer (find-file-noselect kam-dotfiles-installed-foreign-packages-file t)
-    (erase-buffer)
-    (insert (mapconcat #'identity (kam-os--installed-foreign-packages-explicitly) "\n"))
-    (save-buffer)
-    (kill-buffer)))
+and `kam-dotfiles-installed-foreign-packages-file'."
+  (kam-write-to-file
+   kam-dotfiles-installed-system-packages-file
+   (mapconcat #'identity (kam-os--installed-packages-explicitly) "\n")
+   t t)
+  (kam-write-to-file
+   kam-dotfiles-installed-foreign-packages-file
+   (mapconcat #'identity (kam-os--installed-foreign-packages-explicitly) "\n")
+   t t))
 
 ;;;###autoload
 (defun kam-os-package-install ()
