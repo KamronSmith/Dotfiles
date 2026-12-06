@@ -2027,7 +2027,6 @@ surrounded by actual boundaries."
 
 (use-package org
   :ensure nil
-  :hook (org-mode . kam-org-mode-setup)
   :bind
   (:map org-mode-map
         ("C-<return>" . org-metaup)
@@ -2074,19 +2073,10 @@ surrounded by actual boundaries."
   (org-log-into-drawer t)
   (org-use-sub-superscripts '{})
   :config
-  (defun kam-org-mode-setup ()
-    "Setup function for `org-mode'."
-    (visual-line-mode 1)
-    (visual-wrap-prefix-mode -1)
-    (modify-syntax-entry ?< "." org-mode-syntax-table)
-    (modify-syntax-entry ?> "." org-mode-syntax-table))
-
   (with-eval-after-load 'pulsar
     (dolist (hook '(org-agenda-after-show-hook org-follow-link-hook))
       (add-hook hook #'pulsar-recenter-center)
-      (add-hook hook #'pulsar-reveal-entry)))
-
-  (declare-function org-map-entries "org"))
+      (add-hook hook #'pulsar-reveal-entry))))
 
 (use-package org-capture
   :ensure nil
@@ -2258,7 +2248,8 @@ surrounded by actual boundaries."
   (defvar-keymap kam-org-map
     :doc "Keymap for Org-related commands."
     :prefix t)
-  :hook (org-mode . kam-org-custom-faces-setup)
+  :hook ((org-mode . kam-org-mode-setup)
+         (org-mode . kam-org-custom-faces-setup))
   :bind
   ("C-c o" . kam-org-map)
   (:map org-mode-map

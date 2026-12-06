@@ -35,6 +35,13 @@
 ;;    ((kam-org--level-one-heading-p) (org-forward-heading-same-level 1))
 ;;    (t (org-next-visible-heading 1))))
 
+(defun kam-org-mode-setup ()
+  "Setup function for `org-mode'."
+  (visual-line-mode 1)
+  (visual-wrap-prefix-mode -1)
+  (modify-syntax-entry ?< "." org-mode-syntax-table)
+  (modify-syntax-entry ?> "." org-mode-syntax-table))
+
 ;;;###autoload
 (defun kam-org-metaup ()
   (interactive)
