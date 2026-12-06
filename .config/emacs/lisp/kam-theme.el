@@ -58,13 +58,7 @@
   "A list of themes that I like.")
 
 ;;;###autoload
-(defun kam-standard-themes-reload-theme ()
-  "Reload the current Standard theme."
-  (interactive)
-  (standard-themes-load-theme (modus-themes-get-current-theme)))
-
-;;;###autoload
-(defun kam-load-theme ()
+(defun kam-load-favorite-theme ()
   "Load a theme that I like.
 See `kam-favorite-themes'."
   (interactive)
@@ -120,18 +114,19 @@ See `kam-theme-update-custom-faces'.")
         (t 150))
   "Default font size for Emacs.")
 
+(defun kam-font--set ()
+  (set-face-attribute 'default nil :font kam-default-font :height kam-default-font-size :weight 'regular :width 'regular)
+  (set-face-attribute 'fixed-pitch nil :font kam-default-font :height 1.0 :weight 'regular :width 'regular)
+  (set-face-attribute 'variable-pitch nil :family "Newsreader" :height 1.0 :weight 'regular :width 'regular))
+
 (defun kam-font-setup ()
   "Setup function for the font faces."
   (if (daemonp)
       (add-hook 'after-make-frame-functions
                 (lambda (frame)
                   (with-selected-frame frame
-                    (set-face-attribute 'default nil :font kam-default-font :height kam-default-font-size :weight 'regular :width 'regular)
-                    (set-face-attribute 'fixed-pitch nil :font kam-default-font :height 1.0 :weight 'regular :width 'regular)
-                    (set-face-attribute 'variable-pitch nil :family "Newsreader" :height 1.0 :weight 'regular :width 'regular))))
-    (set-face-attribute 'default nil :font kam-default-font :height kam-default-font-size :weight 'regular :width 'regular)
-    (set-face-attribute 'fixed-pitch nil :font kam-default-font :height 1.0 :weight 'regular :width 'regular)
-    (set-face-attribute 'variable-pitch nil :family "Newsreader" :height 1.0 :weight 'regular :width 'regular)))
+                    (kam-font--set))))
+    (kam-font--set)))
 
 (defvar kam-favorite-fonts
   '(("Aporetic Sans Mono" . (:gnu/linux 150 :darwin 160))
