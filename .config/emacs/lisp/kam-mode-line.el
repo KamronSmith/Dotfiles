@@ -171,11 +171,13 @@
 (defvar-local kam-mode-line-logo
   '(:eval
     (cond
-     ((eq system-type 'gnu/linux)
+     ((kam-when-system-type 'gnu/linux t)
       (propertize " " 'face 'shadow))
-     ((eq system-type 'darwin)
-      (propertize " " 'face 'shadow))))
-  "Mode line construct to display the logo of the current system.")
+     ((kam-when-system-type 'darwin t)
+      (propertize " " 'face 'shadow))
+     ((kam-when-system-type 'windows-nt t)
+      (propertize " " 'face 'shadow))))
+  "Mode line construct to display the logo of the current operating system.")
 
 (defvar-local kam-mode-line-kbd-macro
   '(:eval
@@ -229,8 +231,8 @@ Specific to the current window's mode-line.")
 (defvar-local kam-mode-line-major-mode
   '(:eval
     (concat
-     (kam-mode-line-major-mode-indicator)
-     " "
+     "  "
+     (kam-mode-line-major-mode-icon)
      (propertize
       (kam-mode-line-string-abbreviate-but-last
        (kam-mode-line-major-mode-name)
@@ -467,15 +469,16 @@ See `kam-mode-line-string-cut-middle'."
                     (t ""))))
     (propertize indicator 'face 'shadow)))
 
+(defun kam-mode-line-major-mode-icon ()
+  "Return an icon for the current `major-mode'."
+  (if (assoc (buffer-name) kam-mode-line-buffer-icon-alist)
+      (let* ((icon (cdr (assoc (buffer-name) kam-mode-line-buffer-icon-alist))))
+        (propertize (apply (car icon) (cdr icon)) 'face (cddr icon)))
+    (nerd-icons-icon-for-mode major-mode)))
+
 (defun kam-mode-line-major-mode-name ()
   "Return capitalized `major-mode' without the -mode suffix."
   (concat
-   (cond
-    ((assoc (buffer-name) kam-mode-line-buffer-icon-alist)
-     (let* ((icon (cdr (assoc (buffer-name) kam-mode-line-buffer-icon-alist))))
-       (propertize (apply (car icon) (cdr icon)) 'face (cddr icon))))
-    (t
-     (nerd-icons-icon-for-mode major-mode)))
    " "
    (capitalize
     (string-replace "-mode" "" (symbol-name major-mode)))))
