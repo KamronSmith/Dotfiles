@@ -249,11 +249,6 @@ double prefix argument, remove all inserted subdirectories."
    (buffer-substring-no-properties (+ (line-beginning-position) 2)
                                    (1- (line-end-position)))))
 
-(defun kam-dired-mode-setup ()
-  "Setup function for `dired-mode'."
-  (hl-line-mode 1)
-  (kam-dired-imenu-setup))
-
 (defun kam-dired-imenu-setup ()
   "Setup `imenu' for the current `dired-mode' buffer."
   (set (make-local-variable 'imenu-prev-index-position-function)
