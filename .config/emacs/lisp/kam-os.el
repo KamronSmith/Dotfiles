@@ -206,14 +206,11 @@ and `kam-dotfiles-installed-foreign-packages-file'."
 Additionally, save the updated list of installed packages in `kam-dotfiles-installed-system-packages-file'."
   (interactive)
   (let* ((chosen-package (kam-os--choose-package (kam-os--available-packages)))
-         (chosen-packages (string-join chosen-package " "))
-         (bufname (concat "*Pacman: Install " chosen-packages "*"))
-         (shell-command-buffer-name-async bufname))
+         (chosen-packages (string-join chosen-package " ")))
     (kam-with-directory "/sudo::"
       (async-shell-command
-       (concat "pacman -S " chosen-packages "--noconfirm"))
-      (kam-os--write-explicitly-installed-packages-to-file)
-      (pop-to-buffer bufname))))
+       (concat "pacman -S " chosen-packages " --noconfirm"))
+      (kam-os--write-explicitly-installed-packages-to-file))))
 
 ;;;###autoload
 (defun kam-os-package-uninstall ()
@@ -226,7 +223,7 @@ Additionally, save the updated list of installed packages in `kam-dotfiles-insta
          (shell-command-buffer-name-async bufname))
     (kam-with-directory "/sudo::"
       (async-shell-command
-       (concat "pacman -Rs " chosen-packages "--noconfirm"))
+       (concat "pacman -Rs " chosen-packages " --noconfirm"))
       (kam-os--write-explicitly-installed-packages-to-file))))
 
 ;;;###autoload
