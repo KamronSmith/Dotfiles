@@ -747,6 +747,7 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
          (dired-mode . kam-dired-imenu-setup))
   :bind
   (:map dired-mode-map
+        ("s" . kam-dired-sort-by)
         ("R" . kam-dired-do-rename)
         ("i" . kam-dired-insert-subdir)
         ("X" . kam-dired-do-destroy)
