@@ -299,8 +299,7 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
   (keymap-global-set "M-\"" 'kam-insert-quote))
 
 (use-package kam-simple
-  :demand t
-  :after (emacs kam-prog)
+  :after (emacs)
   :ensure nil
   :bind
   ([remap revert-buffer] . kam-revert-buffer)

@@ -73,21 +73,6 @@ line."
          (beginning-of-line))))
 
 ;;;###autoload
-(defun kam-push-global-mark (&optional message)
-  "Push current point to the `global-mark-ring' unconditionally.
-With optional argument MESSAGE, report with a message."
-  (interactive "P")
-  (push-mark nil t nil)
-  (add-to-history 'global-mark-ring (copy-marker (mark-marker)) global-mark-ring-max)
-  (when message
-    (message "Pushed point to `global-mark-ring'")))
-
-(defun kam-push-global-mark-advice (&rest _)
-  "Push current point to the `global-mark-ring'.
-Intended to be used as advice :before or :after a function."
-  (kam-push-global-mark t))
-
-;;;###autoload
 (defun kam-mark-line (&optional arg allow-extend)
   "Set mark ARG lines from point or move point one line.
 With numeric prefix argument ARG, put mark on the end of a following
