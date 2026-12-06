@@ -328,7 +328,7 @@ Specific to the current window's mode-line.")
     (if (and (featurep 'switcher)
              switcher-mode
              (not (window-next-buffers)))
-        (propertize "CUR"))
+        (propertize "  CUR"))
     "")
   "Mode line construct for displaying if the current buffer is the head of `window-prev-buffers'.")
 
