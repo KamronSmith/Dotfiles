@@ -2545,7 +2545,7 @@ surrounded by actual boundaries."
                                      (commit-summary . (bold 1))
                                      (t . (bold 1))))
 
-  (standard-themes-load-theme 'standard-light))
+  (standard-themes-load-theme 'standard-dark))
 
 (use-package kam-theme
   :after (standard-themes spacious-padding)
