@@ -42,8 +42,8 @@ system."
   (declare (indent 1) (debug (sexp def-body)))
   `(let ((inhibit-message t))
      (progn
-       ,@body
-       (message nil))))
+       ,@body)
+     (message nil)))
 
 (defun kam-add-all-to-list (list-var elems)
   "Append every element in ELEMS to LIST-VAR.
