@@ -56,6 +56,7 @@ See `kam-favorite-themes'."
   '(
     ;; kam-denote-custom-faces-setup
     kam-standard-themes-custom-faces-setup
+    decolorify-reload
     ;; kam-olivetti-custom-faces-setup
     ;; kam-hl-line-custom-faces-setup
     ;; kam-org-custom-faces-setup
@@ -66,9 +67,7 @@ See `kam-theme-update-custom-faces'.")
 (defun kam-theme-update-custom-faces ()
   "Function to update faces on theme change."
   (dolist (func kam-theme-face-change-functions)
-    (funcall func))
-  (when decolorify-mode
-    (kam-reload-mode 'decolorify-mode)))
+    (funcall func)))
 
 (defun kam-standard-themes-custom-faces-setup ()
   "Set up custom faces with `standard-themes'."

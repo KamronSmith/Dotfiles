@@ -6,6 +6,7 @@
 ;;; Code:
 (require 'face-remap)
 (require 'standard-themes)
+(require 'kam-common)
 
 (defgroup decolorify ()
   "Turn off the colors used in font lock highlighting in all buffers."
@@ -38,6 +39,18 @@
   (seq-remove (lambda (buf) (decolorify--buffer-hidden-p buf))
               (buffer-list)))
 
+(defun decolorify--buffers ()
+  "Return a list of buffers that have `decolorify-mode' enabled."
+  (mapcar (lambda (buf)
+            (when (seq-contains-p (kam-active-minor-modes) 'decolorify-mode)
+              buf))
+          (decolorify--non-hidden-buffers)))
+
+(defun decolorify-reload ()
+  "Reload `decolorify-mode' in all buffers that have it enabled."
+  (ignore (mapc (lambda (buf) (decolorify--mode-reload buf))
+                (decolorify--buffers))))
+
 (defun decolorify--mode-disable (buffer)
   "Disable `decolorify-mode' in BUFFER."
   (with-current-buffer buffer
@@ -47,6 +60,11 @@
   "Enable `decolorify-mode' in BUFFER."
   (with-current-buffer buffer
     (decolorify-mode 1)))
+
+(defun decolorify--mode-reload (buffer)
+  "Reload `decolorify-mode' in BUFFER."
+  (with-current-buffer buffer
+    (kam-reload-mode 'decolorify-mode)))
 
 (defun decolorify--turn-off-color (face color &optional weight)
   "Apply COLOR and optional WEIGHT to FACE."
