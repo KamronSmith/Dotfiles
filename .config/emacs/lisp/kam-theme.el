@@ -114,10 +114,10 @@ See `kam-theme-update-custom-faces'.")
     (set-face-attribute 'variable-pitch nil :family "Newsreader" :height 1.0 :weight 'regular :width 'regular)))
 
 (defvar kam-favorite-fonts
-  '(("Aporetic Sans Mono" . 150)
-    ("Iosevka" . 160)
-    ("IBM Plex Mono" . 140)
-    ("JetBrains Mono" . 140))
+  '(("Aporetic Sans Mono" . (:gnu/linux 150 :darwin 160))
+    ("Iosevka" . (:gnu/linux 160 :darwin 160))
+    ("IBM Plex Mono" . (:gnu/linux 140 :darwin 140))
+    ("JetBrains Mono" . (:gnu/linux 140 :darwin 140)))
   "Alist of my favorite fonts and their font sizes.")
 
 ;;;###autoload
@@ -126,9 +126,14 @@ See `kam-theme-update-custom-faces'.")
   (interactive (list (completing-read
                       "Load font: "
                       kam-favorite-fonts)))
-  (let* ((font-size (cdr (assoc font kam-favorite-fonts))))
-    (set-face-attribute 'default nil :font font :height font-size :weight 'regular :width 'regular)
-    (set-face-attribute 'fixed-pitch nil :font font :height 1.0 :weight 'regular :width 'regular)))
+  (let* ((font (assoc font kam-favorite-fonts))
+         (font-name (car font))
+         (font-size (cond ((kam-when-system-type 'darwin)
+                           (plist-get (cdr font) :darwin))
+                          ((kam-when-system-type 'gnu/linux)
+                           (plist-get (cdr font) :gnu/linux)))))
+    (set-face-attribute 'default nil :font font-name :height font-size :weight 'regular :width 'regular)
+    (set-face-attribute 'fixed-pitch nil :font font-name :height 1.0 :weight 'regular :width 'regular)))
 
 ;;; text scale
 (defvar kam-text-scale-adjust-history nil
