@@ -277,24 +277,6 @@ Enable that mode to its keybindings take over those of the major mode.")
 
   (setenv "GPG_AGENT_INFO" nil)
 
-  (defvar kam-default-font-size
-    (cond ((kam-when-system-type 'darwin 160))
-          (t 150))
-    "Default font size for Emacs.")
-
-  (defun kam-font-setup ()
-    "Setup function for the font faces."
-    (if (daemonp)
-        (add-hook 'after-make-frame-functions
-                  (lambda (frame)
-                    (with-selected-frame frame
-                      (set-face-attribute 'default nil :font "Aporetic Sans Mono" :height kam-default-font-size :weight 'regular :width 'regular)
-                      (set-face-attribute 'fixed-pitch nil :font "Aporetic Sans Mono" :height 1.0 :weight 'regular :width 'regular)
-                      (set-face-attribute 'variable-pitch nil :family "Newsreader" :height 1.0 :weight 'regular :width 'regular))))
-      (set-face-attribute 'default nil :font "Aporetic Sans Mono" :height kam-default-font-size :weight 'regular :width 'regular)
-      (set-face-attribute 'fixed-pitch nil :font "Aporetic Sans Mono" :height 1.0 :weight 'regular :width 'regular)
-      (set-face-attribute 'variable-pitch nil :family "Newsreader" :height 1.0 :weight 'regular :width 'regular)))
-
   (defun kam-emacs-setup ()
     "Setup function for Emacs.
 Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
@@ -2567,7 +2549,8 @@ surrounded by actual boundaries."
 
 (use-package kam-theme
   :after (standard-themes spacious-padding)
-  :hook ((standard-themes-after-load-theme . kam-theme-update-custom-faces)
+  :hook ((after-init . kam-font-setup)
+         (standard-themes-after-load-theme . kam-theme-update-custom-faces)
          (hl-line-mode . kam-hl-line-custom-faces-setup)
          (olivetti-mode . kam-olivetti-custom-faces-setup))
   :ensure nil

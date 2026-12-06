@@ -92,6 +92,27 @@ See `kam-theme-update-custom-faces'.")
      `(hl-line-nonselected ((,c :background ,bg-main))))))
 
 ;;; fonts
+(defvar kam-default-font "Aporetic Sans Mono"
+  "Default font for Emacs.")
+
+(defvar kam-default-font-size
+  (cond ((kam-when-system-type 'darwin 160))
+        (t 150))
+  "Default font size for Emacs.")
+
+(defun kam-font-setup ()
+  "Setup function for the font faces."
+  (if (daemonp)
+      (add-hook 'after-make-frame-functions
+                (lambda (frame)
+                  (with-selected-frame frame
+                    (set-face-attribute 'default nil :font kam-default-font :height kam-default-font-size :weight 'regular :width 'regular)
+                    (set-face-attribute 'fixed-pitch nil :font kam-default-font :height 1.0 :weight 'regular :width 'regular)
+                    (set-face-attribute 'variable-pitch nil :family "Newsreader" :height 1.0 :weight 'regular :width 'regular))))
+    (set-face-attribute 'default nil :font kam-default-font :height kam-default-font-size :weight 'regular :width 'regular)
+    (set-face-attribute 'fixed-pitch nil :font kam-default-font :height 1.0 :weight 'regular :width 'regular)
+    (set-face-attribute 'variable-pitch nil :family "Newsreader" :height 1.0 :weight 'regular :width 'regular)))
+
 (defvar kam-favorite-fonts
   '(("Aporetic Sans Mono" . 150)
     ("Iosevka" . 160)
