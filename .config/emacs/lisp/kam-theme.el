@@ -29,6 +29,27 @@
     (setq spacious-padding-subtle-frame-lines nil)
     (kam-reload-mode 'spacious-padding-mode)))
 
+;;;themes
+(defun kam-disable-all-active-themes ()
+  "Disable every currently loaded theme."
+  (interactive)
+  (dolist (theme custom-enabled-themes)
+    (disable-theme theme)))
+
+(defun kam-load-theme (theme)
+  "Properly load theme THEME."
+  (kam-disable-all-active-themes)
+  (load-theme theme t))
+
+(defun kam-reload-theme ()
+  "Reload the current theme."
+  (interactive)
+  (when (not custom-enabled-themes)
+    (user-error "No theme is currently loaded"))
+  (let ((current-theme (car custom-enabled-themes)))
+    (kam-disable-all-active-themes)
+    (kam-load-theme current-theme)))
+
 (defvar kam-favorite-themes
   '(standard-dark
     standard-light
