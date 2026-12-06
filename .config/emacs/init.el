@@ -2514,7 +2514,6 @@ surrounded by actual boundaries."
 
 (use-package standard-themes
   :demand t
-  ;; :after (kam-theme)
   :ensure t
   :init
   (standard-themes-take-over-modus-themes-mode 1)
