@@ -2694,7 +2694,9 @@ surrounded by actual boundaries."
   (add-to-list 'nerd-icons-mode-icon-alist
                '(calc-mode nerd-icons-faicon "nf-fa-calculator" :face nerd-icons-green))
   (add-to-list 'nerd-icons-mode-icon-alist
-               '(calc-trail-mode nerd-icons-faicon "nf-fa-calculator" :face nerd-icons-green)))
+               '(calc-trail-mode nerd-icons-faicon "nf-fa-calculator" :face nerd-icons-green))
+  (add-to-list 'nerd-icons-mode-icon-alist
+               '(lisp-interaction-mode nerd-icons-mdicon "nf-md-test_tube" :face nerd-icons-green)))
 
 (use-package nerd-icons-dired
   :if (package-installed-p 'nerd-icons)
