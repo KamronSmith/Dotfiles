@@ -199,6 +199,9 @@ Enable that mode to its keybindings take over those of the major mode.")
   (version-control t)
   (delete-old-versions t)
   (kill-buffer-delete-auto-save-files nil)
+  (kill-buffer-query-functions
+   (remq 'process-kill-buffer-query-function
+         kill-buffer-query-functions))
   (confirm-kill-emacs nil)
   (confirm-kill-processes nil)
   (confirm-non-existent-file-or-buffer nil)
@@ -271,9 +274,6 @@ Enable that mode to its keybindings take over those of the major mode.")
   (set-default-coding-systems 'utf-8)
   (set-terminal-coding-system 'utf-8)
   (set-keyboard-coding-system 'utf-8)
-
-  (remq 'process-kill-buffer-query-function
-        kill-buffer-query-functions)
 
   (setenv "GPG_AGENT_INFO" nil)
 
