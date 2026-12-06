@@ -49,6 +49,12 @@ STRING is a combination of a keyword and a timestamp."
   (unless (kam-line-regexp-p 'empty 1)
     (save-excursion (newline))))
 
+(defun kam-comment-continue ()
+  "Continue the comment on the next line."
+  (interactive)
+  (forward-line 1)
+  (comment-indent))
+
 ;;;###autoload
 (defun kam-comment-keyword (keyword)
   "Add comment with KEYWORD.

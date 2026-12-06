@@ -299,7 +299,8 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
   (keymap-global-set "M-\"" 'kam-insert-quote))
 
 (use-package kam-simple
-  :after (emacs)
+  :demand t
+  :after (emacs kam-prog)
   :ensure nil
   :bind
   ([remap revert-buffer] . kam-revert-buffer)
@@ -553,7 +554,7 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
   :ensure nil
   :bind
   ("C-;" . kam-comment-dwim)
-  ("C-M-;" . kam-comment-todo)
+  ("C-M-;" . kam-comment-continue)
   :custom
   (comment-empty-lines t)
   (comment-multi-line t)
