@@ -493,8 +493,10 @@ See `kam-mode-line-string-cut-middle'."
    (propertize " " 'face 'shadow)
    "["
    (format-mode-line "%l")
-   ","
+   ", "
    (format-mode-line "%C")
+   ", "
+   (kam-mode-line--number-to-string-maybe (point))
    "] "
    (propertize "󱨄 " 'face 'shadow)
    (kam-mode-line--number-to-string-maybe (kam-mode-line--buffer-percentage))
