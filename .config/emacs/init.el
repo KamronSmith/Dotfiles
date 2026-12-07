@@ -1722,6 +1722,7 @@ surrounded by actual boundaries."
   (kam-avy-command kam-kill-inner-sexp)
   (kam-avy-command org-store-link)
   (kam-avy-command kam-consult-ripgrep-symbol-at-point)
+  (kam-avy-command eval-defun)
 
   (defun kam-avy-mark-to-char (pt)
     "Push mark at PT."
@@ -1736,6 +1737,7 @@ surrounded by actual boundaries."
   (setf (alist-get ?\  avy-dispatch-alist) 'kam-avy-mark-to-char)
   (setf (alist-get ?l avy-dispatch-alist) 'kam-avy-org-store-link)
   (setf (alist-get ?p avy-dispatch-alist) 'kam-avy-consult-ripgrep-symbol-at-point)
+  (setf (alist-get ?x avy-dispatch-alist) 'kam-avy-eval-defun)
   (setf (alist-get ?q avy-dispatch-alist) 'kam-avy-kill-inner-sexp))
 
 (use-package ace-window
