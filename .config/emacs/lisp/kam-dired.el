@@ -353,5 +353,23 @@ argument (\\[universal-argument]), disable `dired-dwim-target'."
   (let ((dired-dwim-target (if (equal arg '(4)) nil dired-dwim-target)))
     (dired-do-rename (unless (equal arg '(4)) arg))))
 
+;;;###autoload
+(defun kam-dired-mark-files-larger-than (size)
+  "Mark files in current Dired buffer larger than SIZE."
+  (interactive "sMark files larger than: " dired-mode)
+  (dired-mark-if
+   (if-let* ((filesize (file-attribute-size (file-attributes (dired-get-filename nil t)))))
+       (kam-filesize-greater-p filesize size))
+   (format file)))
+
+;;;###autoload
+(defun kam-dired-mark-files-smaller-than (size)
+  "Mark files in current Dired buffer smaller than SIZE."
+  (interactive "sMark files lesser than: " dired-mode)
+  (dired-mark-if
+   (when-let* ((filesize (file-attribute-size (file-attributes (dired-get-filename nil t)))))
+     (kam-filesize-lesser-p filesize size))
+   (format "file")))
+
 (provide 'kam-dired)
 ;;; kam-dired.el ends here

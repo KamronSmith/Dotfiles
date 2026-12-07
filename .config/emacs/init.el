@@ -753,7 +753,10 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
         ("i" . kam-dired-insert-subdir)
         ("X" . kam-dired-do-destroy)
         ("C-c C-n" . kam-dired-subdirectory-next)
-        ("C-c C-p" . kam-dired-subdirectory-previous)))
+        ("C-c C-p" . kam-dired-subdirectory-previous)
+        ("* <" . kam-dired-mark-files-smaller-than)
+        ("* >" . kam-dired-mark-files-larger-than)
+        ("% !" . kam-dired-mark-files-not-regexp)))
 
 (use-package trashed
   :ensure t
@@ -768,23 +771,48 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
   (trashed-sort-key '("Date deleted" . t))
   :config
   (setq trashed-buffer-name "*Trash*")
-  (setq trashed-trash-dir kam-trash-directory)
-  (setq trashed-files-dir (or (kam-when-system-type 'gnu/linux
-                                (expand-file-name "files" kam-trash-directory))
-                              (kam-when-system-type 'darwin
-                                kam-trash-directory)))
-  (setq trashed-info-dir (or (kam-when-system-type 'gnu/linux
-                               (expand-file-name "files" kam-trash-directory))
-                             (kam-when-system-type 'darwin
-                               kam-trash-directory)))
+  ;; (setq trashed-trash-dir kam-trash-directory)
+  ;; (setq trashed-files-dir (expand-file-name "files" kam-trash-directory))
+  ;; (setq trashed-info-dir (expand-file-name "files" kam-trash-directory))
 
   (defun kam-trashed ()
-    "Either run `trashed' or open the system trash can."
+    "Run `trashed' or open the system trash can."
     (interactive)
     (if (kam-when-system-type 'darwin t)
         (dired kam-trash-directory "-AGFhlt --time-style=long-iso")
       (call-interactively #'trashed)
-      (setq this-command 'trashed))))
+      (setq this-command 'trashed)))
+
+  (defun kam-trashed-tag-files-by-size (tag size &optional prompt)
+    (let ((n 0))
+      (save-excursion
+        (trashed-reset-vpos)
+        (while (tabulated-list-get-id)
+          (when (kam-filesize-greater-p (aref (tabulated-list-get-entry) 1) size)
+            (tabulated-list-put-tag (char-to-string tag))
+            (setq n (1+ n)))
+          (forward-line)))
+      (message "%d matching files" n)))
+
+  (defun kam-trashed-mark-files-by-size (size)
+    "Mark all files greater than SIZE for use in later commands."
+    (interactive (list (read-string "Mark files by size: ")) trashed-mode)
+    (kam-trashed-tag-files-by-size trashed-marker-char size "Mark"))
+
+  (defun kam-trashed-unmark-files-by-size (size)
+    "Unmark all files greater than SIZE."
+    (interactive (list (read-string "Mark files by size: ")) trashed-mode)
+    (kam-trashed-tag-files-by-size ?  size "Unmark"))
+
+  (defun kam-trashed-flag-delete-files-by-size (size)
+    "Flag all files greater than SIZE for deletion."
+    (interactive (list (read-string "Flag files by size: ")) trashed-mode)
+    (kam-trashed-tag-files-by-size trashed-del-char size "Flag delete"))
+
+  (defun kam-trashed-flag-restore-files-by-size (size)
+    "Flag all files greater than SIZE for restoration."
+    (interactive (list (read-string "Flag files by size: ")) trashed-mode)
+    (kam-trashed-tag-files-by-size trashed-res-char size "Flag restore")))
 
 (use-package emureader
   :ensure t

@@ -266,5 +266,36 @@ With optional argument MESSAGE, report with a message."
 Intended to be used as advice :before or :after a function."
   (kam-push-global-mark t))
 
+(defun kam-compact-filesize-to-bytes (size)
+  "Convert compact SIZE string (e.g., \"1.4k\", \"5.9M\", \"4.6G\") or number to bytes.
+Uses base 1024 to match `file-size-human-readable' default output."
+  (cond
+   ((numberp size) size)
+   ((stringp size)
+    (setq size (downcase size))
+    (if (string-match "\\`\\s-*\\([0-9]+\\(?:\\.[0-9]+\\)?\\)\\s-*\\([kmgtpezy]?\\)\\s-*\\'"
+                      (downcase size))
+        (let* ((num (string-to-number (match-string 1 size)))
+               (suffix (match-string 2 size))
+               (power (pcase suffix
+                        ("k" 1) ("m" 2) ("g" 3) ("t" 4)
+                        ("p" 5) ("e" 6) ("z" 7) ("y" 8)
+                        (_ 0))))
+          (round (* num (expt 1024.0 power))))
+      (error "Unrecognized size format: %s" size)))
+   (t (error "Expected number or string, got %S" size))))
+
+(defun kam-filesize-greater-p (size-a size-b)
+  "Return non-nil if SIZE-A is strictly greater than SIZE-B.
+Accepts byte integers or compact strings like \"1.4k\", \"5.9M\", \"4.6G\"."
+  (> (kam-compact-filesize-to-bytes size-a)
+     (kam-compact-filesize-to-bytes size-b)))
+
+(defun kam-filesize-lesser-p (size-a size-b)
+  "Return non-nil if SIZE-A is strictly lesser than SIZE-B.
+Accepts byte integers or compact strings like \"1.4k\", \"5.9M\", \"4.6G\"."
+  (< (kam-compact-filesize-to-bytes size-a)
+     (kam-compact-filesize-to-bytes size-b)))
+
 (provide 'kam-common)
 ;;; kam-common.el ends here

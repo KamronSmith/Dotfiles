@@ -231,7 +231,7 @@ Specific to the current window's mode-line.")
 (defvar-local kam-mode-line-major-mode
   '(:eval
     (concat
-     "  "
+     " "
      (kam-mode-line-major-mode-icon)
      (propertize
       (kam-mode-line-string-abbreviate-but-last
@@ -313,8 +313,7 @@ Specific to the current window's mode-line.")
 
 (defvar-local kam-mode-line-decolorify
   '(:eval
-    (if (and (featurep 'decolorify)
-             decolorify-mode)
+    (if (bound-and-true-p decolorify-mode)
         (concat
          (propertize " D"
                      'face 'kam-mode-line-indicator-red)
@@ -323,12 +322,11 @@ Specific to the current window's mode-line.")
          (propertize "C"
                      'face 'kam-mode-line-indicator-blue))
       ""))
-  "Mode line construct for displaying if the current buffer has `kam-decolorify-mode' enabled.")
+  "Mode line construct for displaying if the current buffer has `decolorify-mode' enabled.")
 
 (defvar-local kam-mode-line-switcher
   '(:eval
-    (if (and (featurep 'switcher)
-             switcher-mode
+    (if (and (bound-and-true-p switcher-mode)
              (not (window-next-buffers)))
         (propertize "  CUR"))
     "")

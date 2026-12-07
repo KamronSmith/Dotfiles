@@ -44,7 +44,7 @@ With optional prefix ARG, switch that many times."
   (if switcher-mode
       (progn
         (switcher--set-next-buffers)
-        (setq switcher-timer (run-with-idle-timer switcher-timer-time t 'switcher--set-next-buffers)))
+        (setq switcher-timer (run-with-timer switcher-timer-time t 'switcher--set-next-buffers)))
     (switcher--cleanup)))
 
 (provide 'switcher)
