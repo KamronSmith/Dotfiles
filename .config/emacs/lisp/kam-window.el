@@ -235,5 +235,54 @@ Only split if there is no split, and only split into left and right windows."
            (this-command command))
       (call-interactively command))))
 
+(defun kam-vertico-sort-by-window-prev (candidates)
+  "Sort CANDIDATES in Vertico by recency in the active window.
+Places `window-prev-buffers' at the top, and unshown candidates at the
+bottom."
+  (let* ((win (or (minibuffer-selected-window) (selected-window)))
+         (shown-bufs (mapcar #'car (window-prev-buffers win)))
+         (rank-table (make-hash-table :test 'equal))
+         (fallback-rank (length shown-bufs)))
+    (cl-loop for buf in shown-bufs
+             for idx from 0
+             for name = (buffer-name buf)
+             unless (gethash name rank-table)
+             do (puthash name idx rank-table))
+    ;; Strip Consult's invisible multi-category prefix character if present
+    (cl-flet ((clean-name (cand)
+                (if (and (boundp 'consult--tofu-char)
+                         (> (length cand) 0)
+                         (>= (aref cand (1- (length cand))) consult--tofu-char))
+                    (substring cand 0 -1)
+                  cand)))
+      (sort candidates
+            (lambda (a b)
+              (< (gethash (clean-name a) rank-table fallback-rank)
+                 (gethash (clean-name b) rank-table fallback-rank)))))))S:FGD~H!'CBN=VB
+(defun kam-vertico-sort-by-window-prev (candidates)
+  "Sort CANDIDATES in Vertico by recency in the active window.
+Places `window-prev-buffers' at the top, and unshown candidates at the
+bottom."
+  (let* ((win (or (minibuffer-selected-window) (selected-window)))
+         (shown-bufs (mapcar #'car (window-prev-buffers win)))
+         (rank-table (make-hash-table :test 'equal))
+         (fallback-rank (length shown-bufs)))
+    (cl-loop for buf in shown-bufs
+             for idx from 0
+             for name = (buffer-name buf)
+             unless (gethash name rank-table)
+             do (puthash name idx rank-table))
+    ;; Strip Consult's invisible multi-category prefix character if present
+    (cl-flet ((clean-name (cand)
+                (if (and (boundp 'consult--tofu-char)
+                         (> (length cand) 0)
+                         (>= (aref cand (1- (length cand))) consult--tofu-char))
+                    (substring cand 0 -1)
+                  cand)))
+      (sort candidates
+            (lambda (a b)
+              (< (gethash (clean-name a) rank-table fallback-rank)
+                 (gethash (clean-name b) rank-table fallback-rank)))))))
+
 (provide 'kam-window)
 ;;; kam-window.el ends here

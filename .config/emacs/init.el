@@ -545,8 +545,6 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
   :bind
   (:map switcher-mode-map
         ("C-<right>" . switcher-next-buffer))
-  (:repeat-map switcher-repeat-map
-               ("<right>" . switcher-next-buffer))
   :config
   (switcher-mode 1))
 
@@ -1314,7 +1312,7 @@ surrounded by actual boundaries."
 
   (setopt vertico-multiform-commands
           '((jinx-correct grid (vertico-grid-annotate . 20))
-            (consult-buffer (vertico-sort-override-function . nil)
+            (consult-buffer (vertico-sort-override-function . kam-vertico-sort-by-window-prev)
                             (vertico-sort-function . nil))
             (link-menu-open (vertico-sort-function . nil))))
 
