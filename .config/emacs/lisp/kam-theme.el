@@ -117,7 +117,7 @@ See `kam-theme-update-custom-faces'.")
 (defun kam-font--set ()
   (set-face-attribute 'default nil :font kam-default-font :height kam-default-font-size :weight 'regular :width 'regular)
   (set-face-attribute 'fixed-pitch nil :font kam-default-font :height 1.0 :weight 'regular :width 'regular)
-  (set-face-attribute 'variable-pitch nil :family "Newsreader" :height 1.0 :weight 'regular :width 'regular))
+  (set-face-attribute 'variable-pitch nil :family kam-default-font :height 1.0 :weight 'regular :width 'regular))
 
 (defun kam-font-setup ()
   "Setup function for the font faces."

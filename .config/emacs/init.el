@@ -50,11 +50,9 @@
                  (display-buffer-no-window)
                  (allow-no-window . t)))
 
-  ;; (with-eval-after-load 'consult
-  ;;   (add-to-list 'consult-buffer-filter "\\*Async-native-compile-log\\*" t)
-  ;;   (add-to-list 'consult-buffer-filter "\\*Native-compile-Log\\*" t)
-  ;;   (add-to-list 'consult-buffer-filter "\\*Compile-Log\\*" t))
-  )
+  (with-eval-after-load 'consult
+    (add-to-list 'consult-buffer-filter "\\*Async-native-compile-log\\*" t)
+    (add-to-list 'consult-buffer-filter "\\*Native-compile-Log\\*" t)))
 
 (use-package exec-path-from-shell
   :demand t
@@ -246,7 +244,7 @@ Enable that mode to its keybindings take over those of the major mode.")
   (large-file-warning-threshold nil)
   (find-ls-options '("-exec ls -ldh {} +" . "-ldh"))
   (redisplay-skip-fontification-on-input t)
-  (yank-transform-functions '(string-trim-left string-trim-right string-chop-newline))
+  (yank-transform-functions '(string-trim-left string-trim-right))
   (view-read-only t)
   (duplicate-region-final-position 1)
   (duplicate-line-final-position -1)
@@ -313,13 +311,14 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
   ("C-<return>" . kam-insert-new-line-below)
   ("C-%" . kam-query-replace-dwim)
   ("M-i" . kam-indent-dwim)
+  ("M-r" . kam-mark-sentence)
   ("M-m" . kam-mark-line)
-  ("M-r" . kam-duplicate-dwim)
   ("M-w" . kam-kill-ring-save-dwim)
   ("M-<return>" . kam-insert-new-line-above)
   ("M-DEL" . kam-control-backspace)
   ("C-x k" . kam-kill-current-buffer)
   ("C-x n" . kam-narrow-or-widen-dwim)
+  ("C-x C-r" . kam-duplicate-dwim)
   ("C-M-y" . kam-yank-undo)
   ("C-M-z" . kam-delete-pair-dwim)
   (:map ctl-x-x-map
@@ -554,7 +553,7 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
   :ensure nil
   :bind
   ("C-;" . kam-comment-dwim)
-  ("C-M-;" . kam-comment-continue)
+  ("C-M-;" . comment-indent-new-line)
   :custom
   (comment-empty-lines t)
   (comment-multi-line t)
@@ -2009,8 +2008,14 @@ surrounded by actual boundaries."
 (use-package vundo
   :ensure t
   :bind
+  ("C-x C-v" . vundo)
   (:map vundo-mode-map
-        ("<escape>" . vundo-quit)))
+        ("C-g" . vundo-quit)
+        ("<escape>" . vundo-quit))
+  :custom
+  (vundo-glyph-alist vundo-unicode-symbols) ; test
+  :config
+  (set-face-attribute 'vundo-default nil :font "SauceCodePro Nerd Font Mono"))
 
 (use-package abbrev
   :ensure nil
@@ -2060,7 +2065,6 @@ surrounded by actual boundaries."
   :ensure nil
   :bind
   (:map org-mode-map
-        ("C-<return>" . org-metaup)
         ("C-<up>" . org-previous-visible-heading)
         ("C-<down>" . org-next-visible-heading)
         ("M-<return>" . org-meta-return)
@@ -2280,10 +2284,12 @@ surrounded by actual boundaries."
     :doc "Keymap for Org-related commands."
     :prefix t)
   :hook ((org-mode . kam-org-mode-setup)
-         (org-mode . kam-org-custom-faces-setup))
+         ;; (org-mode . kam-org-custom-faces-setup)
+         )
   :bind
   ("C-c o" . kam-org-map)
   (:map org-mode-map
+        ("C-<return>" . kam-org-insert-new-line-below)
         ("C-<left>" . kam-prev-buffer)
         ("C-<right>" . kam-next-buffer)
         ("C-<backspace>" . kam-control-backspace)
@@ -3278,15 +3284,17 @@ surrounded by actual boundaries."
   :ensure nil
   :hook ((prog-mode . whitespace-mode)
          (text-mode . whitespace-mode)
-         (whitespace-mode . kam-whitespace-mode-setup))
+         ;; (whitespace-mode . kam-whitespace-mode-setup)
+         )
   :custom
   (whitespace-display-mappings '((tab-mark ?\t [187 ?\t] [62 ?\t])))
   (whitespace-style '(face tabs indentation tab-mark))
   :config
-  (defun kam-whitespace-mode-setup ()
-    "Setup function for `whitespace-mode'."
-    (add-to-list 'write-file-functions 'delete-trailing-whitespace)
-    (add-to-list 'before-save-hook 'kam-untabify-buffer)))
+  ;; (defun kam-whitespace-mode-setup ()
+  ;;   "Setup function for `whitespace-mode'."
+  ;;   (add-to-list 'write-file-functions 'delete-trailing-whitespace)
+  ;;   (add-to-list 'before-save-hook 'kam-untabify-buffer))
+  )
 
 (use-package epa
   :ensure nil
@@ -3945,7 +3953,8 @@ With optional ARG, open browser in EWW."
   :hook (after-init . super-save-mode)
   :custom
   (super-save-silent t)
-  (auto-save-default nil))
+  (auto-save-default nil)
+  (super-save-delete-trailing-whitespace 'except-current-line))
 
 (use-package timeshift
   :if (kam-when-system-type 'gnu/linux t)

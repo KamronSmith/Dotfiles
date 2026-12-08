@@ -326,11 +326,11 @@ Specific to the current window's mode-line.")
 
 (defvar-local kam-mode-line-switcher
   '(:eval
-    (if (or (bound-and-true-p switcher-head)
-            (not (window-prev-buffers)))
+    (if (and (bound-and-true-p switcher-mode)
+             (eq (switcher--get-current-buffer-index) 0))
         (propertize "  CUR"))
     "")
-  "Mode line construct for displaying if the current buffer is the head of `window-prev-buffers'.")
+  "Mode line construct for displaying if the current buffer is the head of `switcher-buffers'.")
 
 (defvar-local kam-mode-line-display-time
   '(:eval

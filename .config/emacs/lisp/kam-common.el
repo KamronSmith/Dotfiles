@@ -114,6 +114,16 @@ regular expression."
   (when (kam-line-regexp-before-point-p 'symbol)
     t))
 
+(defun kam-line-comment-p ()
+  "Return non-nil if the current line contains a comment."
+  (save-excursion
+    (end-of-line)
+    (or (nth 4 (syntax-ppss))
+        (progn
+          (skip-chars-backward " \t")
+          (and (not (bolp))
+               (nth 4 (syntax-ppss (1- (point)))))))))
+
 (defun kam-call-function-quietly (orig-fn &rest args)
   "Call ORIG-FN with ARGS while suppressing any generated messages."
   (let ((inhibit-message t))
