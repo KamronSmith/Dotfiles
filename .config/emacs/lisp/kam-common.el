@@ -169,7 +169,19 @@ With optional argument BUFFER, return a list of the active minor modes in that b
 
 (defun kam-buffer-hidden-p (buf)
   "Return non-nil if BUF is hidden."
-  (string-prefix-p " " (buffer-name buf)))
+  (when (string-prefix-p " " (buffer-name buf))
+    buf))
+
+(defun kam-buffer-nonhidden-p (buf)
+  "Return non-nil if BUF is non-hidden."
+  (when (not (string-prefix-p " " (buffer-name buf)))
+    buf))
+
+(defun kam-nonhidden-buffers ()
+  "Return a list of non-hidden buffers."
+  (seq-keep (lambda (buf)
+              (kam-buffer-nonhidden-p buf))
+            (buffer-list)))
 
 (defun kam-clear-echo-area (&rest _nil)
   "Clear the echo area.

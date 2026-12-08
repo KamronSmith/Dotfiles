@@ -544,7 +544,9 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
   :ensure nil
   :bind
   (:map switcher-mode-map
-        ("C-<right>" . switcher-next-buffer))
+        ("C-#" . switcher-alternate-buffer)
+        ("C-<right>" . switcher-next-buffer)
+        ("C-<left>" . switcher-previous-buffer))
   :config
   (switcher-mode 1))
 
