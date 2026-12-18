@@ -2578,14 +2578,15 @@ the candidate, but instead call `vertico-next-group'."
   (setopt standard-themes-headings '((section-minibuffer . (bold 1))
                                      (section-other . (bold 1))
                                      (commit-summary . (bold 1))
-                                     (t . (bold 1))))
+                                     (t . (bold 1)))))
 
-  (standard-themes-load-theme 'standard-dark))
 
 (use-package kam-theme
   :demand t
-  :after (standard-themes spacious-padding)
-  :hook ((after-init . kam-font-setup)
+  :after (standard-themes)
+  :hook (;; (after-init . kam-theme-setup)
+         (after-init . kam-font-setup)
+         (standard-themes-after-load-theme . kam-standard-themes-custom-faces-setup)
          (standard-themes-after-load-theme . kam-theme-update-custom-faces)
          (hl-line-mode . kam-hl-line-custom-faces-setup)
          (olivetti-mode . kam-olivetti-custom-faces-setup))
