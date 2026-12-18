@@ -1,10 +1,4 @@
 ;;; init.el --- Kam's personal init.el file -*- lexical-binding: t -*-
-
-;;; Summary:
-
-;;; Commentary:
-
-;;; Code:
 (require 'kam-common)
 
 (defvar kam-emacs-cache-directory
