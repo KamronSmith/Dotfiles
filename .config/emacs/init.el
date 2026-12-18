@@ -1249,7 +1249,7 @@ surrounded by actual boundaries."
   :hook (after-init . vertico-mode)
   :bind
   (:map vertico-map
-        ("<kam-i>" . vertico-insert)
+        ("<kam-i>" . kam-vertico-insert)
         ("<next>" . vertico-scroll-up)
         ("<prior>" . vertico-scroll-down)
         ("M-<return>" . vertico-exit-input)
@@ -1263,15 +1263,19 @@ surrounded by actual boundaries."
         ("C-<return>" . minibuffer-force-complete-and-exit)
         ;; ("C-g" . kam-keyboard-escape-quit-dwim)
         )
-  (:repeat-map kam-vertico-repeat-map
-               ("C-n" . vertico-next-group)
-               ("C-p" . vertio-previous-group))
   :custom
   (vertico-resize nil)
   (vertico-cycle t)
   (vertico-scroll-margin (/ vertico-count 2))
   (vertico-preselect 'prompt)
-  (vertico-count 15))
+  (vertico-count 15)
+  :config
+  (defun kam-vertico-insert ()
+    "Call `vertico-insert' without triggering remaps.
+This fixes a problem in `consult-dir' where `<kam-i>' will not complete
+the candidate, but instead call `vertico-next-group'."
+    (interactive)
+    (call-interactively #'vertico-insert)))
 
 (use-package vertico-quick
   :after (vertico)
