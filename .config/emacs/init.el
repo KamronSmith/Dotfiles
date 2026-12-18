@@ -3169,8 +3169,9 @@ the candidate, but instead call `vertico-next-group'."
          (conf-mode . display-line-numbers-mode))
   :custom
   (display-line-numbers-type 'relative)
-  (display-line-numbers-widen t)
-  (display-line-numbers-width 4))
+  (display-line-numbers-widen nil)
+  ;; The number 3 is so that relative line numbers never shift
+  (display-line-numbers-width 3))
 
 (use-package ediff
   :ensure nil
