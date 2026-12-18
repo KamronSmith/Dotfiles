@@ -1374,6 +1374,7 @@ the candidate, but instead call `vertico-next-group'."
   (consult-async-min-input 3)
   (consult-buffer-list-function #'buffer-list)
   (consult-preview-key 'any)
+  (consult-line-start-from-top t)
   (consult-ripgrep-args
    "rg --null --follow --line-buffered --color=never --max-columns=1000 --path-separator / --smart-case --no-heading --with-filename --line-number --search-zip --hidden --glob=!.git ")
   (consult-fd-args "fd --follow --hidden --full-path --color=never ")
