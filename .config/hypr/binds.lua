@@ -1,10 +1,11 @@
 local binds = {}
 
 local terminal = "ghostty"
-local fileManager = "emacsclient -c -a \"\""
+local file_manager = "emacsclient -c -a \"\""
 local menu = "rofi -show combi -modes combi -combi-modes \"window,drun\" -config ~/.dotfiles/.config/rofi/config.rasi -theme ~/.dotfiles/.config/rofi/theme.rasi"
 local window_switcher = "rofi -show window -config ~/.dotfiles/.config/rofi/config.rasi -theme ~/.dotfiles/.config/rofi/theme.rasi"
-local editor = "emacsclient -c -a \"\""
+local editor = "emacs"
+-- local editor = "emacsclient -c -a \"\""
 local browser = "firefox"
 local clipboard = "cliphist list | rofi -dmenu -display-columns 2 -config ~/.dotfiles/.config/rofi/dmenu.rasi -theme ~/.dotfiles/.config/rofi/theme.rasi -p \"Paste: \" | cliphist decode | wl-copy"
 
