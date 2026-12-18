@@ -21,7 +21,7 @@
     (font-lock-variable-name-face . (:color fg-main))
     (font-lock-property-use-face . (:color fg-main))
     (font-lock-property-name-face . (:color fg-main))
-    (font-lock-preprocessor-face . (:color fg-main))
+    (font-lock-preprocessor-face . (:color fg-dim))
     (font-lock-keyword-face . (:color fg-main :weight regular))
     (font-lock-type-face . (:color fg-main :weight regular)))
   "Alist of faces that decolorify should turn off."
