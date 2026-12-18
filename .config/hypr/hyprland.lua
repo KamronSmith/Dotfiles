@@ -13,7 +13,7 @@ hl.on("hyprland.start", function ()
                         end)
 
 hl.monitor({
-    output = "DP-5",
+    output = "DP-1",
     mode = "2560x1440@144",
     position = "0x0",
     scale = 1,

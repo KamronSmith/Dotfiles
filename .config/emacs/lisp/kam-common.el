@@ -67,6 +67,14 @@ optional argument KILL, kill the buffer after writing."
   "Disable command CMD."
   (put cmd 'disabled t))
 
+(defun kam-auto-create-dir-on-trailing-slash (orig-fn filename &rest args)
+  "Auto-create directory if FILENAME ends with a trailing slash and doesn't exist."
+  (when (and (stringp filename)
+             (directory-name-p filename)
+             (not (file-exists-p filename)))
+    (make-directory filename t))
+  (apply orig-fn filename args))
+
 (defun kam-find-file-auto-create-missing-dirs ()
   "Auto-create missing directories in `find-file' if not found."
   (let ((target-dir (file-name-directory buffer-file-name)))

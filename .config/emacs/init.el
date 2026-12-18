@@ -292,6 +292,7 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
   (kam-disable-command 'narrow-to-region)
 
   (add-to-list 'find-file-not-found-functions #'kam-find-file-auto-create-missing-dirs)
+  (advice-add 'find-file-noselect :around #'kam-auto-create-dir-on-trailing-slash)
 
   (keymap-global-set "C-M-(" 'insert-parentheses)
   (keymap-global-set "C-\"" 'kam-insert-quote)
