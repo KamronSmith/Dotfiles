@@ -2626,28 +2626,28 @@ the candidate, but instead call `vertico-next-group'."
   (olivetti-minimum-body-width 80)
   (olivetti-recall-visual-line-mode-state t))
 
-(use-package spacious-padding
-  :after (standard-themes)
-  :ensure t
-  :hook (after-init . spacious-padding-mode)
-  :custom
-  (spacious-padding-subtle-mode-line nil)
-  (spacious-padding-widths
-   '( :internal-border-width 15
-      :header-line-width 10
-      :mode-line-width 10
-      :tab-width 6
-      :right-divider-width 20
-      :scroll-bar-width 8
-      :fringe-width 10))
-  :config
-  (setq spacious-padding-subtle-frame-lines
-        '( :mode-line-active spacious-padding-line-active
-           :mode-line-inactive spacious-padding-line-inactive
-           :header-line-active spacious-padding-line-active
-           :header-line-inactive spacious-padding-line-inactive))
-
-  (setq spacious-padding-subtle-frame-lines nil))
+;; (use-package spacious-padding
+;;   :after (standard-themes)
+;;   :ensure t
+;;   :hook (after-init . spacious-padding-mode)
+;;   :custom
+;;   (spacious-padding-subtle-mode-line nil)
+;;   (spacious-padding-widths
+;;    '( :internal-border-width 15
+;;       :header-line-width 10
+;;       :mode-line-width 10
+;;       :tab-width 6
+;;       :right-divider-width 20
+;;       :scroll-bar-width 8
+;;       :fringe-width 10))
+;;   :config
+;;   (setq spacious-padding-subtle-frame-lines
+;;         '( :mode-line-active spacious-padding-line-active
+;;            :mode-line-inactive spacious-padding-line-inactive
+;;            :header-line-active spacious-padding-line-active
+;;            :header-line-inactive spacious-padding-line-inactive))
+;;
+;;   (setq spacious-padding-subtle-frame-lines nil))
 
 (use-package logos
   :ensure t
