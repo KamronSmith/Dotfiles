@@ -118,20 +118,30 @@ If ARG is negative, the mark is put at the beginning of previous lines."
                         (forward-line (prefix-numeric-value arg))
                         (line-beginning-position)))))))))
 
-(defun kam-mark-sentence (&optional arg)
-  "Mark the entire sentence at point.
-With optional ARG, extend the mark forward by ARG sentences."
-  (interactive "p")
-  (if (and (use-region-p)
-           (eq last-command this-command))
-      (set-mark (save-excursion
-                  (goto-char (mark))
-                  (forward-sentence (or arg 1))
-                  (point)))
-    (let ((bounds (bounds-of-thing-at-point 'sentence)))
-      (kam-mark
-       (cons (car bounds)
-             (cdr bounds))))))
+(defun kam-mark-sentence (&optional arg allow-extend)
+  (interactive "P\np")
+  (cond ((and allow-extend
+              (or (and (eq last-command this-command) (mark t))
+                  (region-active-p)))
+         (setq arg (if arg (prefix-numeric-value arg)
+                     (if (< (mark) (point)) -1 1)))
+         (set-mark
+          (save-excursion
+            (goto-char (mark))
+            (forward-sentence arg)
+            (point))))
+        ((or (bolp)
+             (kam-line-empty-before-point-p))
+         (push-mark
+          (save-excursion
+            (forward-sentence (prefix-numeric-value arg))
+            (point))
+          nil t))
+        (t
+         (let ((bounds (bounds-of-thing-at-point 'sentence)))
+           (kam-mark
+            (cons (car bounds)
+                  (cdr bounds)))))))
 
 ;;;###autoload
 (defun kam-mark-point-to-end-of-line ()
