@@ -1,5 +1,5 @@
 local M = {}
--- A lot of the colors that define `code-colors` are taken from my Emacs' kam-decolorify-mode. This mode turns off a lot of the colors that are present because of treesitter and the like to make a more readable, uniform experience. I have annotated the changed colors with what they would have been if the mode was not 'enabled'.
+-- A lot of the colors that define `code-colors` are taken from my Emacs' decolorify-mode. This mode turns off a lot of the colors that are present because of treesitter and the like to make a more readable, uniform experience. I have annotated the changed colors with what they would have been if the mode was not 'enabled'.
 
 M.colors = {
     bg = "#000000",
