@@ -3476,13 +3476,12 @@ the candidate, but instead call `vertico-next-group'."
 
 (use-package jinx
   :ensure t
+  :hook (after-init . global-jinx-mode)
   :bind
   ("C-$" . jinx-correct)
   :custom
   (jinx-languages "en")
-  (jinx--select-keys "dnretasipbghloj")
-  :config
-  (global-jinx-mode))
+  (jinx--select-keys "dnretasipbghloj"))
 
 (use-package shr
   :ensure nil
