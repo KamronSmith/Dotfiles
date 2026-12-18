@@ -954,7 +954,7 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
                      (major-mode . Info-mode))
                  (display-buffer-reuse-window
                   display-buffer-pop-up-window
-                  display-buffer-use-least-recent-window)
+                  display-buffer-same-window)
                  (mode help-mode)))
 
   (with-eval-after-load 'consult
@@ -975,7 +975,6 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
   (apropos-compact-layout nil)
   (apropos-do-all nil)
   :config
-
   (add-to-list 'display-buffer-alist
                '("\\*Apropos\\*"
                  (display-buffer-reuse-mode-window
