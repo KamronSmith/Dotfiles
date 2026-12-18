@@ -1898,7 +1898,13 @@ the candidate, but instead call `vertico-next-group'."
                  (display-buffer-reuse-mode-window
                   display-buffer-pop-up-window
                   display-buffer-same-window)
-                 (body-function . select-window))))
+                 (body-function . select-window)))
+
+  (defun kam-grep-edit-mode-save-buffers (&rest _)
+    "When exiting `grep-edit-mode' save all modified buffers."
+    (save-some-buffers t))
+
+  (advice-add 'grep-edit-save-changes :after 'kam-grep-edit-mode-save-buffers))
 
 (use-package kam-search
   :ensure nil
