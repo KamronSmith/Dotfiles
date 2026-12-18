@@ -51,6 +51,10 @@ ELEMS should be a list of elements."
   (dolist (elem elems)
     (add-to-list list-var elem t)))
 
+(defun kam-variable-watcher (symbol newval operation where)
+  (message "Variable %S changed from %S to %S (op: %S, buffer: %S)"
+           symbol (symbol-value symbol) newval operation where))
+
 (defun kam-write-to-file (file text &optional erase kill)
   "Write TEXT to FILE.
 With optional argument ERASE, erase the buffer before writing. With
