@@ -2692,7 +2692,7 @@ the candidate, but instead call `vertico-next-group'."
   (pulsar-region-face 'pulsar-yellow)
   (pulsar-highlight-face 'pulsar-yellow)
   (pulsar-pulse-on-window-change nil)
-  (pulsar-pulse-region-functions '(kam-kill-line kill-ring-save))
+  (pulsar-pulse-region-functions '(kam-kill-line kill-ring-save kam-kill-ring-save-dwim))
   :config
   (pulsar-global-mode))
 
