@@ -261,6 +261,7 @@ Enable that mode to its keybindings take over those of the major mode.")
   (setq-default comment-column 0)
   (setq-default fill-column 100)
   (setq-default line-spacing nil)
+  (setq-default truncate-lines t)
   (setq-default indent-tabs-mode nil)
 
   (setf (cdr (assq 'truncation fringe-indicator-alist)) '(nil nil))
