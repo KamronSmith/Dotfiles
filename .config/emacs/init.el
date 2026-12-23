@@ -1506,7 +1506,8 @@ the candidate, but instead call `vertico-next-group'."
         ("a" . align-regexp))
   (:map embark-file-map
         ("s" . kam-sudo-find-file)
-        ("S" . make-symbolic-link))
+        ("S" . make-symbolic-link)
+        ("l" . org-store-link))
   (:map embark-become-file+buffer-map
         ("b" . consult-buffer)
         ("d" . consult-dir)
