@@ -7,7 +7,7 @@
 (require 'eshell)
 (require 'em-hist)
 (require 'consult)
-(require 'standard-themes)
+(require 'modus-themes)
 
 (defgroup kam-eshell ()
   "Extensions for `eshell'."
@@ -23,7 +23,7 @@
 
 (defun kam-eshell-prompt-function ()
   "Function for `eshell-prompt-function'."
-  (standard-themes-with-colors
+  (modus-themes-with-colors
     (concat
      (propertize "[" 'face `(:foreground ,fg-main :background ,bg-main))
      (propertize (user-login-name) 'face `(:foreground ,fg-main :background ,bg-main))

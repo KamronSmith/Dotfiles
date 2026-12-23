@@ -7,7 +7,7 @@
 ;;; Code:
 (require 'kam-common)
 (require 'spacious-padding)
-(require 'standard-themes)
+(require 'modus-themes)
 
 (defgroup kam-theme ()
   "Extensions for my themes."
@@ -51,9 +51,8 @@
     (kam-load-theme current-theme)))
 
 (defvar kam-favorite-themes
-  '(standard-dark
-    standard-light
-    standard-light-tinted
+  '(futsuu-dark
+    futsuu-light
     ef-day)
   "A list of themes that I like.")
 
@@ -62,7 +61,7 @@
   "Load a theme that I like.
 See `kam-favorite-themes'."
   (interactive)
-  (standard-themes-load-theme
+  (modus-themes-load-theme
    (intern (completing-read
             "Theme to load: "
             kam-favorite-themes))))
@@ -70,7 +69,7 @@ See `kam-favorite-themes'."
 (defvar kam-theme-face-change-functions
   '(
     ;; kam-denote-custom-faces-setup
-    kam-standard-themes-custom-faces-setup
+    kam-modus-themes-custom-faces-setup
     decolorify-reload
     ;; kam-olivetti-custom-faces-setup
     ;; kam-hl-line-custom-faces-setup
@@ -84,29 +83,29 @@ See `kam-theme-update-custom-faces'.")
   (dolist (func kam-theme-face-change-functions)
     (funcall func)))
 
-(defun kam-standard-themes-custom-faces-setup ()
-  "Set up custom faces with `standard-themes'."
-  (standard-themes-with-colors
+(defun kam-modus-themes-custom-faces-setup ()
+  "Set up custom faces with `modus-themes'."
+  (modus-themes-with-colors
     (custom-set-faces
      `(region ((,c :extend t)))
      `(fringe ((,c :background ,bg-main)))
      `(modus-themes-button ((,c :inherit fixed-pitch))))))
 
 (defun kam-olivetti-custom-faces-setup ()
-  "Set up custom `olivetti' faces with `standard-themes'."
-  (standard-themes-with-colors
+  "Set up custom `olivetti' faces with `modus-themes'."
+  (modus-themes-with-colors
     (custom-set-faces
      `(olivetti-fringe ((,c :background ,bg-main))))))
 
 (defun kam-hl-line-custom-faces-setup ()
-  "Set up custom `hl-line-mode' faces with `standard-themes'."
-  (standard-themes-with-colors
+  "Set up custom `hl-line-mode' faces with `modus-themes'."
+  (modus-themes-with-colors
     (custom-set-faces
      `(hl-line ((,c :background ,bg-dim)))
      `(hl-line-nonselected ((,c :background ,bg-main))))))
 
 ;;; fonts
-(defvar kam-default-font "Aporetic Sans Mono"
+(defvar kam-default-font "IBM Plex Mono"
   "Default font for Emacs.")
 
 (defvar kam-default-font-size

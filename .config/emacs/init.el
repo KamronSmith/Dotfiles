@@ -2548,49 +2548,49 @@ the candidate, but instead call `vertico-next-group'."
   (eshell-prompt-function kam-eshell-prompt-function)
   (eshell-input-filter #'kam-eshell-input-filter))
 
-(use-package standard-themes
+(use-package kam-themes
+  :ensure nil
   :demand t
-  :ensure t
-  :init
-  (standard-themes-take-over-modus-themes-mode 1)
+  :load-path "~/Projects/kam-themes/"
+  :custom
+  (modus-themes-disable-other-themes nil)
+  (modus-themes-variable-pitch-ui nil)
+  (modus-themes-italic-constructs nil)
+  (modus-themes-bold-constructs t)
+  (modus-themes-mixed-fonts nil)
+  (modus-themes-headings '((section-minibuffer . (bold 1))
+                           (section-other . (bold 1))
+                           (commit-summary . (bold 1))
+                           (t . (bold 1))))
+  (kam-themes-common-palette-overrides
+   '((bg-completion bg-dim)
+     (fg-heading-1 rainbow-2)
+     (fg-heading-2 rainbow-1)
+     (docstring string)))
+
+  (futsuu-dark-palette-overrides
+   '((fg-prompt cyan)
+     (fringe bg-main)
+     ;; (bg-main "#181818") ;;   tsoding
+     ;; (cursor "#f9d82b")
+     ))
+
+  (futsuu-light-palette-overrides
+   '((cursor fg-main)
+     (fringe bg-main)))
   :config
-  (setopt standard-themes-common-palette-overrides
-          '((bg-completion bg-dim)
-            (fg-heading-1 rainbow-2)
-            (fg-heading-2 rainbow-1)
-            (docstring string)))
-
-  (setopt standard-dark-palette-overrides
-          '((fg-prompt cyan)
-            ;; (bg-main "#181818") ;;   tsoding
-            (cursor "#f9d82b")))
-
-  (setopt standard-light-palette-overrides
-          '((cursor fg-main)))
-
-  (setopt standard-themes-to-toggle '(standard-dark
-                                      standard-light))
-  (setopt standard-themes-disable-other-themes t)
-  (setopt standard-themes-variable-pitch-ui nil)
-  (setopt standard-themes-italic-constructs t)
-  (setopt standard-themes-bold-constructs t)
-  (setopt standard-themes-mixed-fonts nil)
-  (setopt standard-themes-headings '((section-minibuffer . (bold 1))
-                                     (section-other . (bold 1))
-                                     (commit-summary . (bold 1))
-                                     (t . (bold 1)))))
-
+  (modus-themes-include-derivatives-mode 1)
+  (modus-themes-load-theme 'futsuu-dark))
 
 (use-package kam-theme
   :demand t
-  :after (standard-themes)
-  :hook (;; (after-init . kam-theme-setup)
-         (after-init . kam-font-setup)
-         (standard-themes-after-load-theme . kam-standard-themes-custom-faces-setup)
-         (standard-themes-after-load-theme . kam-theme-update-custom-faces)
+  :hook ((after-init . kam-font-setup)
          (hl-line-mode . kam-hl-line-custom-faces-setup)
          (olivetti-mode . kam-olivetti-custom-faces-setup))
   :ensure nil
+  :bind
+  (:map ctl-x-x-map
+        ("s" . kam-reload-theme))
   :commands
   (kam-standard-themes-reload-theme
    kam-load-theme
@@ -2600,7 +2600,6 @@ the candidate, but instead call `vertico-next-group'."
    kam-documentation-mode))
 
 (use-package decolorify
-  :after (standard-themes)
   :hook (prog-mode . decolorify-mode)
   :ensure nil)
 
@@ -2608,9 +2607,6 @@ the candidate, but instead call `vertico-next-group'."
   :ensure nil
   :demand t
   :hook (dired-mode . hide-cursor-mode))
-
-(use-package ef-themes
-  :ensure t)
 
 (use-package olivetti
   :ensure t
@@ -2621,29 +2617,6 @@ the candidate, but instead call `vertico-next-group'."
   (olivetti-minimum-body-width 80)
   (olivetti-recall-visual-line-mode-state t))
 
-;; (use-package spacious-padding
-;;   :after (standard-themes)
-;;   :ensure t
-;;   :hook (after-init . spacious-padding-mode)
-;;   :custom
-;;   (spacious-padding-subtle-mode-line nil)
-;;   (spacious-padding-widths
-;;    '( :internal-border-width 15
-;;       :header-line-width 10
-;;       :mode-line-width 10
-;;       :tab-width 6
-;;       :right-divider-width 20
-;;       :scroll-bar-width 8
-;;       :fringe-width 10))
-;;   :config
-;;   (setq spacious-padding-subtle-frame-lines
-;;         '( :mode-line-active spacious-padding-line-active
-;;            :mode-line-inactive spacious-padding-line-inactive
-;;            :header-line-active spacious-padding-line-active
-;;            :header-line-inactive spacious-padding-line-inactive))
-;;
-;;   (setq spacious-padding-subtle-frame-lines nil))
-
 (use-package logos
   :ensure t
   :config

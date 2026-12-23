@@ -5,7 +5,7 @@
 
 ;;; Code:
 (require 'face-remap)
-(require 'standard-themes)
+(require 'modus-themes)
 (require 'kam-common)
 
 (defgroup decolorify ()

@@ -7,7 +7,7 @@
 (require 'denote)
 (require 'denote-sequence)
 (eval-when-compile
-  (require 'standard-themes))
+  (require 'modus-themes))
 
 (defgroup kam-denote ()
   "Extensions for `denote'."
@@ -46,8 +46,8 @@
       (denote-sequence-dired))))
 
 (defun kam-denote-custom-faces-setup ()
-  "Set up custom `denote' faces with `standard-themes'."
-  (standard-themes-with-colors
+  "Set up custom `denote' faces with `modus-themes'."
+  (modus-themes-with-colors
     (custom-set-faces
      `(denote-faces-keywords ((,c :foreground ,magenta-warmer :weight normal)))
      `(denote-faces-year ((,c :foreground ,blue-intense)))

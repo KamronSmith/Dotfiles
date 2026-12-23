@@ -5,8 +5,6 @@
 ;;; Commentary:
 
 ;;; Code:
-;; (require 'org)
-(require 'standard-themes)
 (require 'kam-os)
 
 (declare-function 'org-set-property "org")

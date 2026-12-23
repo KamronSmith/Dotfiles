@@ -340,12 +340,11 @@ the current note."
     (org-insert-drawer nil "NOTES")))
 
 (defun kam-org-custom-faces-setup ()
-  "Set up custom `org-mode' faces with `standard-themes'."
-  (standard-themes-with-colors
+  "Set up custom `org-mode' faces with `modus-themes'."
+  (modus-themes-with-colors
     (custom-set-faces
      `(org-meta-line ((,c :inherit fixed-pitch :height 1.0 :foreground ,fg-dim)))
      `(org-special-keyword ((,c :inherit fixed-pitch :height 1.0 :foreground ,fg-dim)))
-     `(org-meta-line ((,c :inherit fixed-pitch :height 1.0 :foreground ,fg-dim)))
      `(org-document-title ((,c :inherit nil :height 1.0 :foreground ,fg-dim)))
      `(org-document-info ((,c :inherit fixed-pitch :height 1.0 :foreground ,fg-dim)))
      `(org-document-info-keyword ((,c :inherit fixed-pitch :height 1.0 :foreground ,fg-dim)))

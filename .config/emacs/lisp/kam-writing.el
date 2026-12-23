@@ -18,11 +18,11 @@
       (progn
         (visual-fill-column-mode -1)
         (logos-focus-mode 1)
-        (kam-standard-themes-reload-theme)
+        (kam-modus-themes-reload-theme)
         (hl-line-mode -1))
     (visual-fill-column-mode 1)
     (logos-focus-mode -1)
-    (kam-standard-themes-reload-theme)
+    (kam-modus-themes-reload-theme)
     (hl-line-mode 1)))
 
 (provide 'kam-writing)
