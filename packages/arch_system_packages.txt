@@ -67,7 +67,6 @@ krita
 krita-plugin-gmic
 libgccjit
 libotf
-libreoffice-fresh
 libva-nvidia-driver
 libvirt
 linux
