@@ -2081,8 +2081,8 @@ the candidate, but instead call `vertico-next-group'."
         ("C-M-<left>" . org-do-promote)
         ("C-M-<right>" . org-do-demote)
         ("C-M-<return>" . org-meta-return)
-        ("C-M-h" . org-mark-subtree)
-        ("C-x C-v" . org-mark-element)
+        ("C-M-h" . org-mark-element)
+        ("C-x C-v" . org-mark-subtree)
         ("C-c C-x C-b" . org-tree-to-indirect-buffer)
         ("C-c <kam-i>" . org-toggle-item))
   (:map org-src-mode-map
