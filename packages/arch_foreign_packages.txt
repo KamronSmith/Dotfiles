@@ -4,6 +4,7 @@ clion
 davinci-resolve
 google-chrome
 java-debug
+jdownloader2
 jdtls
 mouseless
 otf-apple-sf-mono
