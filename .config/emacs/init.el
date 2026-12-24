@@ -536,6 +536,7 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
 
 (use-package switcher
   :demand t
+  :load-path "~/Projects/switcher.el"
   :ensure nil
   :bind
   (:map switcher-mode-map
@@ -1926,6 +1927,7 @@ the candidate, but instead call `vertico-next-group'."
 (use-package link-menu
   :ensure nil
   :after (link-hint)
+  :load-path "~/Projects/link-menu.el"
   :commands
   (link-menu-open)
   :bind
@@ -2601,11 +2603,13 @@ the candidate, but instead call `vertico-next-group'."
    kam-documentation-mode))
 
 (use-package decolorify
+  :load-path "~/Projects/decolorify.el/"
   :hook (prog-mode . decolorify-mode)
   :ensure nil)
 
 (use-package hide-cursor
   :ensure nil
+  :load-path "~/Projects/hide-cursor.el/"
   :demand t
   :hook (dired-mode . hide-cursor-mode))
 
@@ -3007,6 +3011,15 @@ the candidate, but instead call `vertico-next-group'."
   :bind
   (:map vc-prefix-map
         ("e" . kam-vc-ediff)))
+
+(use-package tatr
+  :ensure nil
+  :load-path "~/Projects/tatr.el"
+  :commands
+  (tatr-find-by-huid
+   tatr-create-from-title
+   tatr-list
+   tatr-summary))
 
 (use-package git-commit
   :ensure nil
@@ -3947,6 +3960,7 @@ With optional ARG, open browser in EWW."
 
 (use-package yt-dlp
   :ensure nil
+  :load-path "~/Projects/yt-dlp.el"
   :commands
   (kam-ytdlp-download-video
    kam-ytdlp-download-music))
