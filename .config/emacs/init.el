@@ -2630,7 +2630,8 @@ the candidate, but instead call `vertico-next-group'."
 
 (use-package decolorify
   :load-path "~/Projects/decolorify.el/"
-  :hook (prog-mode . decolorify-mode)
+  :hook ((modus-themes-after-load-theme . decolorify-reload)
+         (prog-mode . decolorify-mode))
   :ensure nil)
 
 (use-package hide-cursor
