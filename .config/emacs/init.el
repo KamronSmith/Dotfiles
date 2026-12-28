@@ -66,6 +66,61 @@
                                            "HYPRLAND_INSTANCE_SIGNATURE"))
   (exec-path-from-shell-initialize))
 
+(use-package kam-themes
+  :ensure nil
+  :demand t
+  :load-path "~/Projects/kam-themes/"
+  :custom
+  (modus-themes-disable-other-themes nil)
+  (modus-themes-variable-pitch-ui nil)
+  (modus-themes-italic-constructs nil)
+  (modus-themes-bold-constructs t)
+  (modus-themes-mixed-fonts nil)
+  (modus-themes-headings '((section-minibuffer . (bold 1))
+                           (section-other . (bold 1))
+                           (commit-summary . (bold 1))
+                           (t . (bold 1))))
+  (kam-themes-common-palette-overrides
+   '((bg-completion bg-dim)
+     (docstring string)
+     (fg-heading-1 rainbow-2)
+     (fg-heading-2 rainbow-1)))
+
+  (futsuu-dark-palette-overrides
+   '((fg-prompt cyan)
+     (fringe bg-main)
+     ;; (bg-main "#181818") ;;   tsoding
+     ;; (cursor "#f9d82b")
+     ))
+
+  (futsuu-light-palette-overrides
+   '((cursor fg-main)
+     (fringe bg-main)))
+  :config
+  (modus-themes-include-derivatives-mode 1)
+  (modus-themes-load-theme 'futsuu-dark))
+
+(defvar kam-default-font "BlexMono Nerd Font"
+  "Default font for Emacs.")
+
+(defvar kam-default-font-size
+  (cond ((kam-when-system-type 'darwin 160))
+        (t 150))
+  "Default font size for Emacs.")
+
+(defun kam-font-setup ()
+  "Setup function for the font faces."
+  (if (daemonp)
+      (add-hook 'after-make-frame-functions
+                (lambda (frame)
+                  (with-selected-frame frame
+                    (set-face-attribute 'default nil :font kam-default-font :height kam-default-font-size :weight 'regular :width 'regular)
+                    (set-face-attribute 'fixed-pitch nil :font kam-default-font :height 1.0 :weight 'regular :width 'regular)
+                    (set-face-attribute 'variable-pitch nil :family kam-default-font :height 1.0 :weight 'regular :width 'regular))))
+    (set-face-attribute 'default nil :font kam-default-font :height kam-default-font-size :weight 'regular :width 'regular)
+    (set-face-attribute 'fixed-pitch nil :font kam-default-font :height 1.0 :weight 'regular :width 'regular)
+    (set-face-attribute 'variable-pitch nil :family kam-default-font :height 1.0 :weight 'regular :width 'regular)))
+
 (use-package emacs
   :ensure nil
   :init
@@ -2558,45 +2613,9 @@ the candidate, but instead call `vertico-next-group'."
   (eshell-prompt-function kam-eshell-prompt-function)
   (eshell-input-filter #'kam-eshell-input-filter))
 
-(use-package kam-themes
-  :ensure nil
-  :demand t
-  :load-path "~/Projects/kam-themes/"
-  :custom
-  (modus-themes-disable-other-themes nil)
-  (modus-themes-variable-pitch-ui nil)
-  (modus-themes-italic-constructs nil)
-  (modus-themes-bold-constructs t)
-  (modus-themes-mixed-fonts nil)
-  (modus-themes-headings '((section-minibuffer . (bold 1))
-                           (section-other . (bold 1))
-                           (commit-summary . (bold 1))
-                           (t . (bold 1))))
-  (kam-themes-common-palette-overrides
-   '((bg-completion bg-dim)
-     (fg-heading-1 rainbow-2)
-     (fg-heading-2 rainbow-1)
-     (docstring string)))
-
-  (futsuu-dark-palette-overrides
-   '((fg-prompt cyan)
-     (fringe bg-main)
-     ;; (bg-main "#181818") ;;   tsoding
-     ;; (cursor "#f9d82b")
-     ))
-
-  (futsuu-light-palette-overrides
-   '((cursor fg-main)
-     (fringe bg-main)))
-  :config
-  (modus-themes-include-derivatives-mode 1)
-  (modus-themes-load-theme 'futsuu-dark))
-
 (use-package kam-theme
   :demand t
-  :hook ((after-init . kam-font-setup)
-         (hl-line-mode . kam-hl-line-custom-faces-setup)
-         (olivetti-mode . kam-olivetti-custom-faces-setup))
+  :hook (after-init . kam-font-setup)
   :ensure nil
   :bind
   (:map ctl-x-x-map

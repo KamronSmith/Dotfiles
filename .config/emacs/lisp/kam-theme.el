@@ -67,28 +67,6 @@ See `kam-favorite-themes'."
             kam-favorite-themes))))
 
 ;;; fonts
-(defvar kam-default-font "IBM Plex Mono"
-  "Default font for Emacs.")
-
-(defvar kam-default-font-size
-  (cond ((kam-when-system-type 'darwin 160))
-        (t 150))
-  "Default font size for Emacs.")
-
-(defun kam-font--set ()
-  (set-face-attribute 'default nil :font kam-default-font :height kam-default-font-size :weight 'regular :width 'regular)
-  (set-face-attribute 'fixed-pitch nil :font kam-default-font :height 1.0 :weight 'regular :width 'regular)
-  (set-face-attribute 'variable-pitch nil :family kam-default-font :height 1.0 :weight 'regular :width 'regular))
-
-(defun kam-font-setup ()
-  "Setup function for the font faces."
-  (if (daemonp)
-      (add-hook 'after-make-frame-functions
-                (lambda (frame)
-                  (with-selected-frame frame
-                    (kam-font--set))))
-    (kam-font--set)))
-
 (defvar kam-favorite-fonts
   '(("Aporetic Sans Mono" . (:gnu/linux 150 :darwin 160))
     ("Iosevka" . (:gnu/linux 160 :darwin 160))
