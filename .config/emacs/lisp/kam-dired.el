@@ -371,5 +371,30 @@ argument (\\[universal-argument]), disable `dired-dwim-target'."
      (kam-filesize-lesser-p filesize size))
    (format "file")))
 
+(defun kam-dired--inhibit-revert (orig-fn &rest args)
+  "Skip reverting when `kam-dired-freeze-mode' is active in the current buffer."
+  (unless (bound-and-true-p kam-dired-freeze-mode)
+    (apply orig-fn args)))
+
+;;;###autoload
+(define-minor-mode kam-dired-freeze-mode
+  "Minor mode to disable Dired reverting in the current buffer."
+  :init-value nil
+  :lighter " "
+  (if kam-dired-freeze-mode
+      (progn
+        (setq-local dired-auto-revert-buffer nil)
+        (setq-local kam-dired--was-auto-reverting (bound-and-true-p auto-revert-mode))
+        (when kam-dired--was-auto-reverting
+          (auto-revert-mode -1))
+        (advice-add 'dired-revert :around #'kam-dired--inhibit-revert))
+    (kill-local-variable 'dired-auto-revert-buffer)
+    (when (bound-and-true-p kam-dired--was-auto-reverting)
+      (auto-revert-mode 1))
+    (when (not (cl-some (lambda (buf)
+                          (buffer-local-value 'kam-dired-freeze-mode buf))
+                        (buffer-list)))
+      (advice-remove 'dired-revert #'kam-dired--inhibit-revert))))
+
 (provide 'kam-dired)
 ;;; kam-dired.el ends here

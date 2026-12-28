@@ -741,7 +741,8 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
   :after (dired)
   :ensure nil
   :hook ((dired-mode . kam-dired-mode-setup)
-         (dired-mode . kam-dired-imenu-setup))
+         (dired-mode . kam-dired-imenu-setup)
+         (dired-mode . kam-dired-freeze-mode))
   :bind
   (:map dired-mode-map
         ("s" . kam-dired-sort-by)
