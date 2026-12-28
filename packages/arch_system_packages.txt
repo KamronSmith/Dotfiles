@@ -131,6 +131,7 @@ tree-sitter-cli
 ttc-iosevka
 ttf-firacode-nerd
 ttf-ibm-plex
+ttf-ibmplex-mono-nerd
 ttf-jetbrains-mono
 typescript-language-server
 udiskie
