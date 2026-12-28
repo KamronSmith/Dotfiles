@@ -965,7 +965,7 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
 (use-package jit-lock
   :ensure nil
   :custom
-  (jit-lock-defer-time 0.05)
+  (jit-lock-defer-time nil)
   (jit-lock-stealth-time 1.0)
   (jit-lock-stealth-nice 0.2)
   (jit-lock-stealth-chunk 512)
