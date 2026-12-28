@@ -810,34 +810,41 @@ Basic OS settings and if in the terminal. To be used in to `after-init-hook'."
     (interactive (list (read-string "Flag files by size: ")) trashed-mode)
     (kam-trashed-tag-files-by-size trashed-res-char size "Flag restore")))
 
-(use-package emureader
-  :ensure t
-  :bind
-  (:map emureader-mode-map
-        ("SPC" . emureader-next-page)
-        ("<backspace>" . emureader-previous-page)
-        ("C-SPC" . kam-emureader-goto-saved-page)
-        ("M-g M-i" . kam-emureader-imenu))
-  :config
-  (defvar kam-emureader-saved-page nil
-    "Saved page for `emureader-mode'")
+;; (use-package emureader
+;;   :ensure t
+;;   :bind
+;;   (:map emureader-mode-map
+;;         ("SPC" . emureader-next-page)
+;;         ("<backspace>" . emureader-previous-page)
+;;         ("C-SPC" . kam-emureader-goto-saved-page)
+;;         ("M-g M-i" . kam-emureader-imenu))
+;;   :config
+;;   (defvar kam-emureader-saved-page nil
+;;     "Saved page for `emureader-mode'")
+;;
+;;   (defun kam-emureader-save-page (n)
+;;     (interactive (list
+;;                   (emureader-current-doc-pagenumber)))
+;;     (setopt kam-emureader-saved-page n))
+;;
+;;   (defun kam-emureader-goto-saved-page ()
+;;     (interactive)
+;;     (let* ((prev-pg-number (emureader-current-doc-pagenumber)))
+;;       (emureader-goto-page kam-emureader-saved-page)
+;;       (kam-emureader-save-page prev-pg-number)))
+;;
+;;   (defun kam-emureader-imenu ()
+;;     "Call `imenu', but save the current page number in `kam-emureader-saved-page'."
+;;     (interactive)
+;;     (kam-emureader-save-page (emureader-current-doc-pagenumber))
+;;     (consult-imenu)))
 
-  (defun kam-emureader-save-page (n)
-    (interactive (list
-                  (emureader-current-doc-pagenumber)))
-    (setopt kam-emureader-saved-page n))
-
-  (defun kam-emureader-goto-saved-page ()
-    (interactive)
-    (let* ((prev-pg-number (emureader-current-doc-pagenumber)))
-      (emureader-goto-page kam-emureader-saved-page)
-      (kam-emureader-save-page prev-pg-number)))
-
-  (defun kam-emureader-imenu ()
-    "Call `imenu', but save the current page number in `kam-emureader-saved-page'."
-    (interactive)
-    (kam-emureader-save-page (emureader-current-doc-pagenumber))
-    (consult-imenu)))
+(use-package vellumory
+  :vc (:url "https://github.com/cypl0x/vellumory" :lisp-dir "lisp" :rev :newest)
+  :defer t
+  :init (vellumory-install)
+  :custom
+  (vellumory-show-thumbnails nil))
 
 (use-package repeat
   :ensure nil
