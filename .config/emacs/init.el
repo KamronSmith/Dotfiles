@@ -2696,6 +2696,9 @@ the candidate, but instead call `vertico-next-group'."
          (consult-after-jump . pulsar-reveal-entry)
          (imenu-after-jump . pulsar-recenter-center)
          (imenu-after-jump . pulsar-reveal-entry))
+  :commands
+  (pulsar-pulse-line
+   pulsar-pulse-region)
   :custom
   (pulsar-delay 0.05)
   (pulsar-iterations 5)
@@ -2703,7 +2706,7 @@ the candidate, but instead call `vertico-next-group'."
   (pulsar-region-face 'pulsar-yellow)
   (pulsar-highlight-face 'pulsar-yellow)
   (pulsar-pulse-on-window-change nil)
-  (pulsar-pulse-region-functions '(kam-kill-line kill-ring-save kam-kill-ring-save-dwim))
+  (pulsar-pulse-region-functions '(kam-kill-ring-save-dwim))
   :config
   (pulsar-global-mode))
 
