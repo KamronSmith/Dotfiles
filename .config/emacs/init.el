@@ -2295,14 +2295,13 @@ the candidate, but instead call `vertico-next-group'."
   :after (org))
 
 (use-package kam-org
+  :after (org)
   :ensure nil
   :init
   (defvar-keymap kam-org-map
     :doc "Keymap for Org-related commands."
     :prefix t)
-  :hook ((org-mode . kam-org-mode-setup)
-         ;; (org-mode . kam-org-custom-faces-setup)
-         )
+  :hook (org-mode . kam-org-mode-setup)
   :bind
   ("C-c o" . kam-org-map)
   (:map org-mode-map

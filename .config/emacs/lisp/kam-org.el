@@ -339,20 +339,6 @@ the current note."
         (org-return))
     (org-insert-drawer nil "NOTES")))
 
-(defun kam-org-custom-faces-setup ()
-  "Set up custom `org-mode' faces with `modus-themes'."
-  (modus-themes-with-colors
-    (custom-set-faces
-     `(org-meta-line ((,c :inherit fixed-pitch :height 1.0 :foreground ,fg-dim)))
-     `(org-special-keyword ((,c :inherit fixed-pitch :height 1.0 :foreground ,fg-dim)))
-     `(org-document-title ((,c :inherit nil :height 1.0 :foreground ,fg-dim)))
-     `(org-document-info ((,c :inherit fixed-pitch :height 1.0 :foreground ,fg-dim)))
-     `(org-document-info-keyword ((,c :inherit fixed-pitch :height 1.0 :foreground ,fg-dim)))
-     `(org-drawer ((,c :inherit fixed-pitch :height 1.0 :foreground ,fg-dim)))
-     `(org-property-value ((,c :inherit fixed-pitch :height 1.0 :foreground ,fg-dim)))
-     `(org-ellipsis ((,c :inherit fixed-pitch :height 1.0 :foreground ,fg-dim)))
-     `(org-block-end-line ((,c :inherit fixed-pitch :height 1.0 :foreground ,fg-dim))))))
-
 (defmacro kam-consult-org-heading--action (&rest body)
   "Execute forms in BODY at the location of an `consult-org-heading' selection."
   `(let* ((headings (consult-org-heading)))

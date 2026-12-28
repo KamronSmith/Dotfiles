@@ -66,44 +66,6 @@ See `kam-favorite-themes'."
             "Theme to load: "
             kam-favorite-themes))))
 
-(defvar kam-theme-face-change-functions
-  '(
-    ;; kam-denote-custom-faces-setup
-    kam-modus-themes-custom-faces-setup
-    decolorify-reload
-    ;; kam-olivetti-custom-faces-setup
-    ;; kam-hl-line-custom-faces-setup
-    ;; kam-org-custom-faces-setup
-    )
-  "List of functions that update faces across the configuration.
-See `kam-theme-update-custom-faces'.")
-
-(defun kam-theme-update-custom-faces ()
-  "Function to update faces on theme change."
-  (dolist (func kam-theme-face-change-functions)
-    (funcall func)))
-
-(defun kam-modus-themes-custom-faces-setup ()
-  "Set up custom faces with `modus-themes'."
-  (modus-themes-with-colors
-    (custom-set-faces
-     `(region ((,c :extend t)))
-     `(fringe ((,c :background ,bg-main)))
-     `(modus-themes-button ((,c :inherit fixed-pitch))))))
-
-(defun kam-olivetti-custom-faces-setup ()
-  "Set up custom `olivetti' faces with `modus-themes'."
-  (modus-themes-with-colors
-    (custom-set-faces
-     `(olivetti-fringe ((,c :background ,bg-main))))))
-
-(defun kam-hl-line-custom-faces-setup ()
-  "Set up custom `hl-line-mode' faces with `modus-themes'."
-  (modus-themes-with-colors
-    (custom-set-faces
-     `(hl-line ((,c :background ,bg-dim)))
-     `(hl-line-nonselected ((,c :background ,bg-main))))))
-
 ;;; fonts
 (defvar kam-default-font "IBM Plex Mono"
   "Default font for Emacs.")
