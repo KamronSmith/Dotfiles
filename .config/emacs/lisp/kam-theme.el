@@ -66,10 +66,10 @@ See `kam-favorite-themes'."
                       kam-favorite-fonts)))
   (let* ((font (assoc font kam-favorite-fonts))
          (font-name (car font))
-         (font-size (cond ((kam-when-system-type 'darwin)
-                           (plist-get (cdr font) :darwin))
-                          ((kam-when-system-type 'gnu/linux)
-                           (plist-get (cdr font) :gnu/linux)))))
+         (font-size (cond ((kam-when-system-type 'darwin
+                             (plist-get (cdr font) :darwin)))
+                          ((kam-when-system-type 'gnu/linux
+                             (plist-get (cdr font) :gnu/linux))))))
     (set-face-attribute 'default nil :font font-name :height font-size :weight 'regular :width 'regular)
     (set-face-attribute 'fixed-pitch nil :font font-name :height 1.0 :weight 'regular :width 'regular)))
 
