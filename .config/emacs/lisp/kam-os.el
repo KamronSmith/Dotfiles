@@ -505,5 +505,11 @@ WALLPAPER should be a fully qualified path to an image file."
   (interactive)
   (shell-command "mullvad disconnect"))
 
+;;; Syncthing
+(defun kam-syncthing ()
+  "Open Syncthing in the browser."
+  (interactive)
+  (shell-command "syncthing browser"))
+
 (provide 'kam-os)
 ;;; kam-os.el ends here
