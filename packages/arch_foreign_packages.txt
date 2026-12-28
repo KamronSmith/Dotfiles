@@ -17,3 +17,4 @@ simple-wireplumber-gui
 ttf-symbola
 ttf-times-new-roman
 wayshot
+zen-browser-bin
