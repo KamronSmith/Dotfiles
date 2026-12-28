@@ -2668,7 +2668,19 @@ the candidate, but instead call `vertico-next-group'."
   :ensure nil
   :custom
   (hl-line-sticky-flag nil)
-  (global-hl-line-sticky-flag 'window))
+  (global-hl-line-sticky-flag 'window)
+  :config
+  (defun kam-hl-line-refresh (&rest _)
+    "Refresh `hl-line-mode'."
+    (when (or (bound-and-true-p hl-line-mode)
+              (bound-and-true-p global-hl-line-mode))
+      (hl-line-highlight)))
+
+  (dolist (fn '(dired-do-delete
+                dired-do-flagged-delete
+                dired-do-rename
+                dired-revert))
+    (advice-add fn :after #'kam-hl-line-refresh)))
 
 (use-package lin
   :ensure t
